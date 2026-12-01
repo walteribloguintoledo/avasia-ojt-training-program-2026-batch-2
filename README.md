@@ -27,7 +27,7 @@ Avasia OJT Training Program 2026 - Batch 2
 * Single-Page Application (SPA)
 
 ## Company
-** Avasia Information Systems Inc. **
+**Avasia Information Systems Inc.**
 
 ## Supervisor
-** Walter I. Toledo **
+**Walter I. Toledo**
