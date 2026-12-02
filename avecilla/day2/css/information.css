@@ -1,0 +1,16 @@
+.information {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    background: var(--color-surface);
+
+    width: fit-content;
+
+    padding: 2rem;
+
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
