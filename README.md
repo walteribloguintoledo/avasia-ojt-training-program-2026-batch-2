@@ -8,7 +8,6 @@ Avasia OJT Training Program 2026 - Batch 2
 * Carl Ruselle Avecilla
 * Patricia Diane R. Cruz
 * Karl Louis M. Pineda
-* Shane Ella Mae F. Cacho
 
 ## Development Tools
 1. Javascript
