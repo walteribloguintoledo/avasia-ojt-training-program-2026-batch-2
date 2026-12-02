@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id = "home-page" class="home-page">
+        <div class = "home">
+            <h3>DAY 1 AVASIA OJT</h3>
+            <div class="login-button">
+                <a href="#login">LOGIN</a>
+            </div>
+            <div class="signup-button">
+                <a href="#sign-up">SIGN UP</a>
+            </div>
+        </div>
+    </section> 
+
+    <section id = "login" class="login">
+
+        <form action="#" class="login-form">
+            <h2>LOGIN</h2>
+            <label for="login-username">Username</label>
+            <input id = "login-username" type = "text" placeholder = "Username">
+            <label for="login-email">Email</label>
+            <input id = "login-email" type = "text" placeholder = "Email">
+            <label for="login-password">Password</label>
+            <input id = "login-password" type = "text" placeholder = "Password">
+            <button type="submit" class="button" >Login</button>
+            <div class="direct-signup">
+                <p>Don't have an account? <a href="#sign-up">Sign up</a></p>
+            </div>
+        </form>    
+    </section>
+
+    <section id = "sign-up" class="sign-up">
+        <form action="#" class="sign-up-form" id="signup">
+            <h2>SIGN UP</h2>
+            <label for="fullname">Full Name</label>
+            <input id = "fullname" type = "text" placeholder = "Full Name">
+            <label for="nickname">Nickname</label>
+            <input id = "nickname" type = "text" placeholder = "Nickname">
+            <label for="birthday">Birthday</label>
+            <input id = "birthday" type = "text" placeholder = "Birthday">
+            <label for="contact">Contact Number</label>
+            <input id = "contact" type = "text" placeholder = "Contact Number">
+            <label for="username">Username</label>
+            <input id = "username" type = "text" placeholder = "Username">
+            <label for="email">Email</label>
+            <input id = "email" type = "text" placeholder = "Email">
+            <label for="password">Password</label>
+            <input id = "password" type = "text" placeholder = "Password">  
+            <button type="submit" class="button" onclick="return validateForm()" >Sign Up</button>
+        </form>    
+
+        <div id = "input-div" class = "input-div"></div>
+    </section>
+
+</body>
+
+<script>
+
+function getData(){
+
+    let fullname = document.getElementById("fullname").value;
+    let nickname = document.getElementById("nickname").value;
+    let birthday = document.getElementById("birthday").value;
+    let contact = document.getElementById("contact").value;
+    let username = document.getElementById("username").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    document.getElementById('input-div').innerHTML = 
+    "<h2>Full Name: " + fullname +  "</h2>" +
+    "<h2>Nickname: " + nickname +  "</h2>" +
+    "<h2>Birthday: " + birthday +  "</h2>" +
+    "<h2>Contact Number: " + contact +  "</h2>" +
+    "<h2>Username: " + username +  "</h2>" +
+    "<h2>Email: " + email + "</h2>" +
+    "<h2>Password: " + password + "</h2>"; 
+
+    console.log(fullname + " " + nickname + " " + birthday + " " + contact + " " + username + " " + email + " " + password);
+}
+
+function validateForm(){
+    
+    let fullname = document.forms["signup"]["fullname"].value;
+    let nickname = document.forms["signup"]["nickname"].value;
+    let birthday = document.forms["signup"]["birthday"].value;
+    let contact = document.forms["signup"]["contact"].value;
+    let username = document.forms["signup"]["username"].value;
+    let email = document.forms["signup"]["email"].value;
+    let password = document.forms["signup"]["password"].value;
+
+    // Blank field validation
+
+    if (fullname == "" || nickname == "" || birthday == "" || contact == "" || username == "" || email == "" || password == ""){
+        alert("Please fill out all fields.");
+        return false;
+    }
+
+    // Full name and nickname validation
+
+    if (!fullname.match(/^[a-zA-Z\s]+$/) || !nickname.match(/^[a-zA-Z\s]+$/)) {
+        alert("Full name must contain only letters and spaces.");
+        return false;
+    }
+
+    // Birthday validation
+
+    if (!birthday.match(/^\d{4}-\d{2}-\d{2}$/)) {
+        alert("Birthday must be in the format YYYY-MM-DD.");
+        return false;
+    }
+
+    // Contact number validation
+
+    if (contact.length != 11 && !contact.match(/^\d+$/)) {
+        alert("Contact number must be 11 digits.");
+        return false;
+    }
+
+    
+
+    // Email validation
+    if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+        alert("Please enter a valid email address.");
+        return false;
+    }
+    
+}
+
+</script>
+
+</html>
