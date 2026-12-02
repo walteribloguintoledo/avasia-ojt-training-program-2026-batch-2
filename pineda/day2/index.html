@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPA</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif; 
+            background-color: rgb(180, 238, 230);
+        }
+        
+        .Login, .Register {
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding: 10px;
+            margin: 10px;
+        }
+        form {
+            border: 1px solid black;
+            border-radius: 10px;
+            margin: 10px;
+            padding: 10px;
+            background-color: #8baf8b;
+        }
+        h1 {
+            text-align: center;
+        }
+        label {
+            font-size: 20px;
+        }
+        input {
+            padding: 5px;
+            margin: 10px;
+            padding-right: 250px;
+            font-size: 20px;
+            border: 1px solid black;    
+            border-radius: 5px;
+        }
+        div.submit-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .submit-login  {
+            padding: 10px 220px;
+            margin: 10px;
+            font-size: 20px;
+            background-color: #e6dbdb;
+            border: 1px solid black;
+            border-radius: 10px;
+            
+        }
+        .submit-login:hover {
+            background-color: #859762;
+        }
+        .submit-register  {
+            padding: 10px 210px;
+            margin: 10px;
+            font-size: 20px;
+            background-color: #e6dbdb;
+            border: 1px solid black;
+            border-radius: 10px;
+        }
+        .submit-register:hover {
+            background-color: #859762;
+        }
+
+        .container p {
+            font-size: 20px;
+            margin: 10px;
+            padding: 10px;
+            border: 1px solid black;
+            border-radius: 5px;
+            background-color: #e6dbdb;
+        }
+        .homepage {
+            display: block;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: rgba(180, 238, 230, 0.557);
+        }
+
+        .content {
+            text-align: center;
+            margin-top: 20px;
+            border: 1px solid black;
+            height: 100vh;
+        }        
+    </style>
+</head>
+<body>
+    <script>     
+
+        function handleSubmit() {
+            if (validate()) {
+                alert("Registration successful!");
+            } 
+
+            event.preventDefault();
+        }
+
+        function validate() {
+
+            let fullname = document.getElementById("fullname");
+            let nickname = document.getElementById("nickname");
+            let address = document.getElementById("address");
+            let birthday = document.getElementById("birthday");
+            let contact = document.getElementById("contact");
+            let username = document.getElementById("username");
+            let email = document.getElementById("email");
+            let password = document.getElementById("password");
+            let confirmpass = document.getElementById("confirmpass");
+            
+            if (fullname.value === "" || nickname.value === "" || address.value === "" || birthday.value === "" || contact.value === "" || username.value === "" || email.value === "" || password.value === "" || confirmpass.value === "") {
+                alert("Please fill in all the fields.");
+                return false;
+            }
+
+            if(fullname.value.match(/[^a-zA-Z\s]/) !== null) {
+                alert("Full name should only contain letters and spaces.");
+                return false;
+            }
+
+
+            // let birthday = document.getElementById("birthday").value;
+            // let birthYear = new Date(birthday).getFullYear();
+            // let age = currentDate - birthYear;
+
+            // if (age < 18) {
+            //     alert("You must be at least 18 years old to register.");
+            //     return false;
+            // }
+            // return true;
+
+
+            console.log(fullname.value + " " + nickname.value + " " + address.value + " " + birthday.value + " " + contact.value + " " + username.value + " " + email.value + " " + password.value + " " + confirmpass.value);
+        
+            document.getElementById("vfullname").innerHTML = fullname.value;
+            document.getElementById("vnickname").innerHTML = nickname.value;
+            document.getElementById("vaddress").innerHTML = address.value;
+            document.getElementById("vbirthday").innerHTML = birthday.value;
+            document.getElementById("vcontact").innerHTML = contact.value;
+            document.getElementById("vusername").innerHTML = username.value;
+            document.getElementById("vemail").innerHTML = email.value;
+            document.getElementById("vpassword").innerHTML = password.value;
+            document.getElementById("vconfirmpass").innerHTML = confirmpass.value;
+
+            
+        }
+    
+        let birthday_input = document.getElementById("birthday_input");
+        let currentDate = new Date().getFullYear();
+
+        function birthdayValidation() {
+            if (str.charAt(0) !== '0' || str == '00') {
+                let num = parseInt(str);
+                if(isNaN(num) || num <= 0 || num > max) num = 1;
+                if(num > parseInt(max.toString().charAt(0)) && num.toString().length == 1){
+                    str = '0' + num;
+                }else {
+                    str = num.toString()
+                }
+            };
+            return str;
+        };
+        birthday_input.addEventListener('input', function(e) {
+            this.type = 'text';
+            let input = this.value;
+            if (/\D\/$/.test(input)) input = input.substr(0, input.length - 3);
+            let values = input.split('/').map(function(v) {
+                return v.replace(/\D/g, '')
+            });
+            if (values[0]) values[0] = checkBirthdayValue(values[0], 31); // day check
+            if (values[1]) values[1] = checkBirthdayValue(values[1], 12); // month check
+            if (values[1]) values[1] = checkBirthdayValue(values[1], currentYear); // year check
+            let output = values.map(function(v, i) {
+                return v.length == 2 && i < 2 ? v + ' / ' : v;
+            });
+            this.value = output.join('').substr(0, 14);
+        });
+
+
+    
+        
+    
+
+
+    </script>
+    <section class="Login">
+        <form>
+            <h1>Login</h1>
+            <p>Please enter your username and password to login.</p>
+            <label for="username">Username:</label><br>
+            <input placeholder="Username" id="lusername"><br>
+            <label for="email">Email:</label><br>
+            <input placeholder="Email" id="lemail"><br>
+            <label for="password">Password:</label><br>
+            <input placeholder="Password" id="lpassword"><br>
+            <div class="submit-container">
+                <input type="submit" value="Login" class="submit-login">
+            </div>
+        </form>
+    </section>
+    <section class="Register">
+        <form>
+            <h1>Register</h1>
+            <p>Please input the correct information.</p>
+            <label for="fullname">Full Name:</label><br>
+            <input placeholder="Full Name" id="fullname"><br>
+            <label for="nickname">Nickname:</label><br>
+            <input placeholder="Nickname" id="nickname"><br>
+            <label for="address">Address:</label><br>
+            <input placeholder="Address" id="address"><br>
+            <label for="birthday" id="birthday_input">Birthday:</label><br>
+            <input placeholder="Birthday" id="birthday"><br>
+            <label for="contact">Contact No.:</label><br>
+            <input placeholder="Contact No." id="contact"><br>
+            <label for="username">Username:</label><br>
+            <input placeholder="Username" id="username"><br>
+            <label for="email">Email:</label><br>
+            <input placeholder="Email" id="email"><br>
+            <label for="password">Password:</label><br>
+            <input placeholder="Password" id="password"><br>
+            <label for="confirmpass">Confirm Password:</label><br>
+            <input placeholder="Confirm Password" id="confirmpass"><br>
+            <div class="submit-container">
+                <input type="submit" value="Register" class="submit-register" onclick="handleSubmit()">
+            </div>
+            <button onclick="getValues()">Get Values</button>
+        </form>
+        <div class="container">
+            <form>
+                <h1>View inputted information</h1>
+                <label for="vfullname">Full Name:</label>
+                <p id="vfullname" readonly ><br></p>
+                <label for="vnickname">Nickname:</label>
+                <p id="vnickname" readonly ><br></p>
+                <label for="vaddress">Address:</label>
+                <p id="vaddress" readonly ><br></p>
+                <label for="vbirthday">Birthday:</label>
+                <p id="vbirthday" readonly ><br></p>
+                <label for="vcontact">Contact No.:</label>
+                <p id="vcontact" readonly ><br></p>
+                <label for="vusername">Username:</label>
+                <p id="vusername" readonly ><br></p>
+                <label for="vemail">Email:</label>
+                <p id="vemail" readonly ><br></p>
+                <label for="vpassword">Password:</label>
+                <p id="vpassword" readonly ><br></p>
+                <label for="vconfirmpass">Confirm Password:</label>
+                <p id="vconfirmpass" readonly ><br></p>
+            </form>
+        </div>
+    </section>
+    <section class="Homepage">
+        <h1>Welcome to the Homepage</h1>
+        
+        <div class="content">
+            <p>Enjoy your stay!</p>
+            <p>This is a simple homepage for the application. Created by Karl Louis M. Pineda of BSIT - 4E.</p>
+            <p>Here! Have a cat picture.</p>
+            <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y2F0fGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60" alt="Cat" width="400">
+        </div>
+        
+    </section>
+</body>
+</html>
