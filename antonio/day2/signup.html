@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    
+</head>
+<body>
+
+    <div class="lg:container">
+        <form action="" name="signup" onsubmit="return validateForm();">
+            <h1>SIGNUP</h1>
+            <div class="form-field">
+                <label for="full-name" class="form-label">Full Name</label>
+                <input class="form-control" id="full-name" name="fullname">
+            </div>
+            <div class="form-field">
+                <label for="nickname" class="form-label">Nickname</label>
+                <input class="form-control" id="nickname" name="nickname">
+            </div>
+            <div class="form-field">
+                <label for="address" class="form-label">Address</label>
+                <input class="form-control" id="address" name="address">
+            </div>
+            <div class="form-field">
+                <label for="birthday" class="form-label">Birthday</label>
+                <input class="form-control" id="birthday" name="birthday">
+            </div>
+            <div class="form-field">
+                <label for="contact" class="form-label">Contact Number</label>
+                <input class="form-control" id="contact" name="contact">
+            </div>
+            <div class="form-field">
+                <label for="username" class="form-label">Username</label>
+                <input class="form-control" id="username" name="username">
+            </div>
+            <div class="form-field">
+                <label for="email" class="form-label">Email</label>
+                <input class="form-control" id="email" name="email">
+            </div>
+            <div class="form-field">
+                <label for="password" class="form-label">Password</label>
+                <input class="form-control" id="password" name="password">
+            </div>
+            <button type="submit" class="btn btn-primary" >Sign Up</button>
+            <div class="container" id="input-array"></div>
+            <div class="container" id="input-object"></div>
+        </form>        
+    </div>
+<script>
+
+const savedInputs = [];
+const objInputs = {};
+
+function formArray() {
+    const inputs = document.querySelectorAll(".form-control");
+    const values = [];
+
+    inputs.forEach(input => {
+        values.push(input.value);
+    });
+
+    return values;
+}
+
+function formObject() {
+    const inputs = document.querySelectorAll(".form-control");
+    const obj = {};
+
+    inputs.forEach(input => {
+        obj[input.id] = input.value;
+    });
+
+    return obj;
+}
+
+function displayFormObject() {
+    const submissionKey = `submission${Object.keys(objInputs).length + 1}`;
+    objInputs[submissionKey] = formObject();
+
+    const output = document.createElement("pre");
+    output.textContent = JSON.stringify(objInputs, null, 2);
+    document.getElementById("input-object").replaceChildren(output);
+}
+
+function displayFormArray() {
+    const output = document.createElement("pre");
+    output.textContent =
+        `Number of submissions: ${savedInputs.length}\n` +
+        JSON.stringify(savedInputs, null, 2);
+
+    document.getElementById("input-array").replaceChildren(output);
+}
+
+function validateForm(){
+    
+    let fullname = document.forms["signup"]["fullname"].value;
+    let nickname = document.forms["signup"]["nickname"].value;
+    let address = document.forms["signup"]["address"].value;
+    let birthday = document.forms["signup"]["birthday"].value;
+    let contact = document.forms["signup"]["contact"].value;
+    let username = document.forms["signup"]["username"].value;
+    let email = document.forms["signup"]["email"].value;
+    let password = document.forms["signup"]["password"].value;
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    const year = parseInt(birthday.split("-")[0]);
+    const month = parseInt(birthday.split("-")[1]) - 1;
+    const day = parseInt(birthday.split("-")[2]);
+
+
+    // Blank field validation
+
+    if (fullname == "" || nickname == "" || address == "" || birthday == "" || contact == "" || username == "" || email == "" || password == ""){
+        alert("Please fill out all fields.");
+        return false;
+    }
+
+    // Full name and nickname validation
+
+    if (!fullname.match(/^[a-zA-Z\s]+$/) || !nickname.match(/^[a-zA-Z\s]+$/)) {
+        alert("Full name must contain only letters and spaces.");
+        return false;
+    }
+
+    // Address validation
+
+    if (address.length < 30) {
+        alert("Address must be at least 30 characters long.");
+        return false;
+    }
+
+    // Birthday validation
+
+    if (!birthday.match(/^\d{4}-\d{2}-\d{2}$/)) {
+        alert("Birthday must be in the format YYYY-MM-DD.");
+        return false;
+    }
+
+    if (birthday >= yesterday.toISOString().split("T")[0]) {
+        alert("Birthday cannot be in the future or present date");
+        return false;
+    }
+
+    // Contact number validation
+
+    if (contact.length != 11 && !contact.match(/^\d+$/)) {
+        alert("Contact number must be 11 digits.");
+        return false;
+    }
+
+    // Email validation
+
+    if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+        alert("Please enter a valid email address.");
+        return false;
+    }
+
+    // Password validation
+
+    if (password.length < 8) {
+        alert("Password must be at least 8 characters long.");
+        return false;
+    }
+    if (!password.match(/[A-Z]/)) {
+        alert("Password must contain at least one uppercase letter.");
+        return false;
+    }
+    if (!password.match(/[a-z]/)) {
+        alert("Password must contain at least one lowercase letter.");
+        return false;
+    }
+    if (!password.match(/[0-9]/)) {
+        alert("Password must contain at least one number.");
+        return false;
+    }
+    if (!password.match(/[\W_]/)) {
+        alert("Password must contain at least one special character.");
+        return false;
+    }
+
+    console.log(fullname + " " + nickname + " " + birthday + " " + contact + " " + username + " " + email + " " + password);
+
+    savedInputs.push(formArray());
+    displayFormArray();
+    displayFormObject();
+    return false;
+}
+
+function getAge(birthday) {
+    const today = new Date();
+    const parts = birthday.split('-');
+    if (parts.length !== 3) {
+        throw new Error('Invalid date format. Expected format: YYYY-MM-DD');
+    }
+    const month = parseInt(parts[1], 10);
+    const day = parseInt(parts[2], 10);
+    const year = parseInt(parts[0], 10);
+    const birthDate = new Date(year, month - 1, day);
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+    }
+    return age;
+}
+
+</script>
+
+</body>
+</html>
