@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Blog</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous" />
+
+        <style>
+            .hover-color {
+                transition: color 0.3s ease;
+
+                &:hover {
+                    color: var(--bs-accent-fg);
+                }
+            }
+        </style>
+    </head>
+    <body class="container d-flex flex-column gap-3 py-5" style="background-color: #f8fafc">
+        <header class="container d-flex flex-column gap-3">
+            <div class="d-flex justify-content-between">
+                <h1 class="fg-accent fs-xs fw-bold" style="letter-spacing: 0.1rem">Personal Blog</h1>
+                <span class="fs-xs fw-bold" style="letter-spacing: 0.1rem">December &bull; Year 2026</span>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-end">
+                <h1 class="fs-3xl">The Ritual of the First Cup</h1>
+                <span class="fg-secondary fst-italic">Where quiet mornings begin in rich aroma</span>
+            </div>
+        </header>
+
+        <div class="border-top mt-3 mb-3"></div>
+
+        <main class="container row">
+            <div class="d-flex flex-column gap-3 col-8">
+                <img class="w-100 object-fit-cover" style="height: 30rem" src="./assets/coffee.jpg" alt="Coffee" />
+
+                <h1 class="fg-accent fs-md fw-bold" style="letter-spacing: 0.1rem">Featured Blog - December 1</h1>
+
+                <div class="content__featured-description">
+                    <h1 class="fs-4">Bittersweet Stories in Every Sip</h1>
+
+                    <p class="fg-secondary">
+                        Coffee is more than a morning habit—it is a warm ritual that turns ordinary moments into something memorable. The crackle of freshly roasted beans, the slow bloom of hot water, and the first fragrant sip invite us to pause,
+                        breathe, and enjoy the day ahead. Whether shared across a table or savored alone, every cup carries a little comfort, a spark of energy, and a story waiting to unfold.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card gap-3 h-fit p-5 rounded-0 shadow col-4" style="background-color: #ffffff">
+                <h1 class="fg-accent fs-md fw-bold" style="letter-spacing: 0.1rem">Recent Blogs</h1>
+
+                <img class="w-100 object-fit-cover" style="height: 10rem" src="./assets/walking.jpg" alt="Walking" />
+
+                <div class="d-flex align-item-start gap-3">
+                    <div class="item__description">
+                        <h1 class="fs-lg hover-color">The Art of Taking the Scenic Route</h1>
+
+                        <p class="fg-secondary">Step beyond the hurried path and rediscover the little wonders hiding around every corner.</p>
+                    </div>
+
+                    <span class="fg-secondary fs-xs fw-bold text-nowrap" style="letter-spacing: 0.1rem">December 2</span>
+                </div>
+
+                <div class="border-top mb-3"></div>
+
+                <div class="d-flex align-item-start gap-3">
+                    <div class="item__description">
+                        <h1 class="fs-lg hover-color">Morning Miles and Mindful Moments</h1>
+
+                        <p class="fg-secondary">A gentle walk at sunrise clears the noise and makes room for a brighter, calmer day.</p>
+                    </div>
+
+                    <span class="fg-secondary fs-xs fw-bold text-nowrap" style="letter-spacing: 0.1rem">December 3</span>
+                </div>
+
+                <div class="border-top mb-3"></div>
+
+                <div class="d-flex align-item-start gap-3">
+                    <div class="item__description">
+                        <h1 class="fs-lg hover-color">Finding Stories on Familiar Streets</h1>
+
+                        <p class="fg-secondary">Even well-known roads can feel new when curiosity leads the way and slowing down becomes the goal.</p>
+                    </div>
+
+                    <span class="fg-secondary fs-xs fw-bold text-nowrap" style="letter-spacing: 0.1rem">December 4</span>
+                </div>
+            </div>
+        </main>
+
+        <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    </body>
+</html>

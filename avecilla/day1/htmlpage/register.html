@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <title>Register</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous" />
+
+        <style>
+            html {
+                font-family: 'Inter', sans-serif;
+            }
+
+            h1,
+            h2,
+            h3,
+            h4,
+            h5,
+            h6 {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: bold;
+            }
+        </style>
+    </head>
+    <body class="d-flex justify-content-center align-items-center min-dvh-100" style="background-color: #f8fafc">
+        <main>
+            <section class="card gap-3 p-9 shadow" style="background-color: #ffffff; min-width: 40rem">
+                <h1 class="fg-primary fs-xs fw-bold" style="letter-spacing: 0.1rem">ACCOUNT REGISTRATION</h1>
+
+                <div>
+                    <h1 class="fs-xl">Let's get started!</h1>
+                    <span>Fill in the details below to get started.</span>
+                </div>
+
+                <div class="border-top mt-3 mb-3"></div>
+
+                <form action="#" method="post">
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label class="form-label" for="register-first-name">First Name <span class="fg-danger">*</span></label>
+                            <input id="register-first-name" class="form-control" style="background-color: #f8fafc" name="register-first-name" type="text" placeholder="Enter your first name" required />
+                        </div>
+
+                        <div class="col">
+                            <label class="form-label" for="register-middle-initial">Middle Initial</label>
+                            <input id="register-middle-initial" class="form-control" style="background-color: #f8fafc" name="register-middle-initial" type="text" placeholder="Enter your middle initial" />
+                        </div>
+
+                        <div class="col">
+                            <label class="form-label" for="register-last-name">Last Name <span class="fg-danger">*</span></label>
+                            <input id="register-last-name" class="form-control" style="background-color: #f8fafc" name="register-last-name" type="text" placeholder="Enter your last name" required />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-8">
+                            <label class="form-label" for="register-nickname">Nickname <span class="fg-danger">*</span></label>
+                            <input id="register-nickname" class="form-control" style="background-color: #f8fafc" name="register-nickname" type="text" placeholder="Enter your nickname" required />
+                        </div>
+
+                        <div class="col-4">
+                            <label class="form-label" for="register-contact-number">Contact Number <span class="fg-danger">*</span></label>
+                            <input id="register-contact-number" class="form-control" style="background-color: #f8fafc" name="register-contact-number" type="text" placeholder="Enter your contact number" required />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="register-address">Address <span class="fg-danger">*</span></label>
+                        <input id="register-address" class="form-control" style="background-color: #f8fafc" name="register-address" type="text" placeholder="Enter your address" required />
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col">
+                            <label class="form-label" for="register-birth-month">Birth Month</label>
+                            <input id="register-birth-month" class="form-control" style="background-color: #f8fafc" name="register-birth-month" type="text" placeholder="Enter your birth month" required />
+                        </div>
+
+                        <div class="col">
+                            <label class="form-label" for="register-birth-date">Birth Date</label>
+                            <input id="register-birth-date" class="form-control" style="background-color: #f8fafc" name="register-birth-date" type="text" placeholder="Enter your birth date" required />
+                        </div>
+
+                        <div class="col">
+                            <label class="form-label" for="register-birth-year">Birth Year</label>
+                            <input id="register-birth-year" class="form-control" style="background-color: #f8fafc" name="register-birth-year" type="text" placeholder="Enter your birth year" required />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="register-username">Username <span class="fg-danger">*</span></label>
+                        <input id="register-username" class="form-control" style="background-color: #f8fafc" name="register-username" type="text" placeholder="Enter your username" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="register-email">Email <span class="fg-danger">*</span></label>
+                        <input id="register-email" class="form-control" style="background-color: #f8fafc" name="register-email" type="text" placeholder="Enter your email" required />
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="form-label" for="register-password">Password <span class="fg-danger">*</span></label>
+                        <input id="register-password" class="form-control" style="background-color: #f8fafc" name="register-password" type="text" placeholder="Enter your password" required />
+                    </div>
+
+                    <button id="register-button" class="btn-solid theme-primary w-100 mb-3" type="submit">Create Account</button>
+
+                    <span class="d-block form-text text-center">Already have an account? <a class="text-decoration-none" href="./login.html">Click here</a> to log in.</span>
+                </form>
+            </section>
+        </main>
+
+        <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    </body>
+</html>
