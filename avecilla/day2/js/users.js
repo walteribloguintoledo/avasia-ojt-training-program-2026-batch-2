@@ -1,9 +1,9 @@
-const users = {};
+const users = [];
 
 function displayUserData(userData) {
     console.log('=== REGISTRATION VALUES ===');
 
-    for (const [key, value] of Object.entries(userData)) {
+    Object.entries(userData).forEach(([key, value]) => {
         console.log(`${key}: ${value}`);
 
         const elementId = `register-${key.toLowerCase().replaceAll(' ', '-')}-value`;
@@ -12,7 +12,7 @@ function displayUserData(userData) {
         if (element) {
             element.textContent = value;
         }
-    }
+    });
 }
 
 function getUserData(username, password) {
@@ -20,18 +20,37 @@ function getUserData(username, password) {
         return users;
     }
 
-    const user = users[username];
+    let matchingUser = null;
 
-    if (user && user.password === password) {
-        return user;
-    }
+    users.forEach((user) => {
+        if (user.USERNAME === username && user.PASSWORD === password) {
+            matchingUser = user;
+        }
+    });
 
-    return null;
+    return matchingUser;
 }
 
 function saveUserData(data) {
-    const username = data.USERNAME;
-    users[username] = data;
-
+    users.push(data);
     console.log('=== USER SAVED ===');
+    getUserData();
+}
+
+function deleteUserData(username) {
+    let userIndex = -1;
+
+    users.forEach((user, index) => {
+        if (user.USERNAME === username) {
+            userIndex = index;
+        }
+    });
+
+    if (userIndex === -1) {
+        return false;
+    }
+
+    users.splice(userIndex, 1);
+    console.log('=== USER DELETED ===');
+    return true;
 }
