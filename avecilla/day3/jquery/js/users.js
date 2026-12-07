@@ -13,9 +13,29 @@ function LogUserData(data) {
     });
 }
 
-function getUserData(username) {
+function getUserByUsername(username) {
     const user = JSON.parse(localStorage.getItem(username)) ?? null;
     return user;
+}
+
+function getUserByEmail(email) {
+    const normalizedEmail = email.toLowerCase();
+
+    for (let i = 0; i < localStorage.length; i++) {
+        const username = localStorage.key(i);
+
+        if (username === null || username === 'currentUser') {
+            continue;
+        }
+
+        const user = getUserByUsername(username);
+
+        if (user && typeof user.EMAIL === 'string' && user.EMAIL.toLowerCase() === normalizedEmail) {
+            return user;
+        }
+    }
+
+    return null;
 }
 
 function saveUserData(data) {
@@ -25,7 +45,7 @@ function saveUserData(data) {
 }
 
 function deleteUserData(username) {
-    const user = getUserData(username);
+    const user = getUserByUsername(username);
 
     if (!user) {
         console.log('No user found!');

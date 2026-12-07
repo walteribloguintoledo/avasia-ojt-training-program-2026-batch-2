@@ -59,10 +59,34 @@ $(function () {
         }
     });
 
+    // === FORGOT PASSWORD === //
+    const $forgotButton = $('#forgot-button');
+
+    $forgotButton.on('click', (event) => {
+        event.preventDefault();
+
+        const user = getUserByEmail($('#forgot-email').val().trim());
+
+        if (!user) {
+            alert('Invalid Email');
+            return;
+        }
+
+        const password = validatePassword($('#forgot-new-password').val());
+
+        if (password === false) {
+            return;
+        }
+
+        user.PASSWORD = password;
+        saveUserData(user);
+        window.location.href = './login.html';
+    });
+
     // === HOME === //
     if ($('#home-full-name').length) {
         const user = localStorage.getItem('currentUser');
-        const data = user ? getUserData(user) : null;
+        const data = user ? getUserByUsername(user) : null;
 
         $('#home-greet').text(`Welcome ${data.USERNAME}`);
         $('#home-full-name').text(data['FULL NAME']);
@@ -89,7 +113,7 @@ $(function () {
     $searchButton.on('click', (event) => {
         event.preventDefault();
 
-        const data = getUserData($('#search-username').val().trim()) ?? null;
+        const data = getUserByUsername($('#search-username').val().trim()) ?? null;
 
         if (data === null) {
             alert('No user found!');

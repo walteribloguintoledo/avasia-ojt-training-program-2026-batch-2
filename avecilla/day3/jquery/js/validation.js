@@ -282,7 +282,7 @@ function validateUsername(value, checkForDuplicate = false) {
         return false;
     }
 
-    if (checkForDuplicate && localStorage.getItem(value) !== null) {
+    if (checkForDuplicate && (value === 'currentUser' || getUserByUsername(value) !== null)) {
         alert('Invalid Username: This username is already registered!');
         return false;
     }
@@ -306,21 +306,9 @@ function validateEmail(value) {
         return false;
     }
 
-    const normalizedValue = value.toLowerCase();
-
-    for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-
-        if (key === null || key === 'currentUser') {
-            continue;
-        }
-
-        const user = JSON.parse(localStorage.getItem(key));
-
-        if (user && user.EMAIL === normalizedValue) {
-            alert('Invalid Email: This email is already registered!');
-            return false;
-        }
+    if (getUserByEmail(value)) {
+        alert('Invalid Email: This email is already registered!');
+        return false;
     }
 
     return value;
