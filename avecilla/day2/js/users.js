@@ -1,9 +1,9 @@
 const users = [];
 
-function displayUserData(userData) {
+function displayUserData(data) {
     console.log('=== REGISTRATION VALUES ===');
 
-    Object.entries(userData).forEach(([key, value]) => {
+    Object.entries(data).forEach(([key, value]) => {
         console.log(`${key}: ${value}`);
 
         const elementId = `register-${key.toLowerCase().replaceAll(' ', '-')}-value`;
@@ -15,42 +15,56 @@ function displayUserData(userData) {
     });
 }
 
-function getUserData(username, password) {
-    if (!username && !password) {
-        return users;
-    }
-
-    let matchingUser = null;
-
-    users.forEach((user) => {
-        if (user.USERNAME === username && user.PASSWORD === password) {
-            matchingUser = user;
-        }
-    });
-
-    return matchingUser;
-}
-
 function saveUserData(data) {
     users.push(data);
+
     console.log('=== USER SAVED ===');
-    getUserData();
+    console.log(users);
 }
 
 function deleteUserData(username) {
     let userIndex = -1;
 
-    users.forEach((user, index) => {
-        if (user.USERNAME === username) {
-            userIndex = index;
+    for (let i = 0; i < users.length; i++) {
+        if (users[i].USERNAME == username) {
+            userIndex = i;
+            break;
         }
-    });
+    }
 
-    if (userIndex === -1) {
-        return false;
+    if (userIndex == -1) {
+        console.log('No user found!');
+        return;
     }
 
     users.splice(userIndex, 1);
     console.log('=== USER DELETED ===');
-    return true;
+    console.log(users);
 }
+
+// For me to not register two people repetitively
+//
+// const users = [
+//     {
+//         'FULL NAME': 'Carl Ruselle Avecilla',
+//         NICKNAME: 'Rusle',
+//         'BIRTH DATE': '12-06-2002',
+//         AGE: '24',
+//         'CONTACT NUMBER': '09158274239',
+//         ADDRESS: 'Pasig City',
+//         USERNAME: 'rusle',
+//         EMAIL: 'rusle@gmail.com',
+//         PASSWORD: 'Rusle@123',
+//     },
+//     {
+//         'FULL NAME': 'Chuckie X Chaser',
+//         NICKNAME: 'Chuckie',
+//         'BIRTH DATE': '12-06-2002',
+//         AGE: '24',
+//         'CONTACT NUMBER': '09158274239',
+//         ADDRESS: 'Cainta Rizal',
+//         USERNAME: 'chuckie',
+//         EMAIL: 'chuckie@gmail.com',
+//         PASSWORD: 'Chuckie@123',
+//     },
+// ];

@@ -1,3 +1,8 @@
+function toggleLogContainer() {
+    const logContainer = document.getElementById('log-container');
+    logContainer.hidden = !logContainer.hidden;
+}
+
 function getAge(date) {
     const birthDate = new Date(date);
     const today = new Date();

@@ -4,32 +4,28 @@ let isLogShown = false;
 registerButton.addEventListener('click', (event) => {
     event.preventDefault();
 
-    const userData = validateForm();
+    const data = validateForm();
 
-    if (!userData) {
+    if (!data) {
         return;
     }
 
     if (!isLogShown) {
-        displayUserData(userData);
+        displayUserData(data);
         toggleLogContainer();
 
         isLogShown = true;
         registerButton.textContent = 'Register';
+
         return;
     }
 
-    submitForm(userData);
+    submitForm(data);
     registerButton.textContent = 'Print Values';
 });
 
-function toggleLogContainer() {
-    const logContainer = document.getElementById('log-container');
-    logContainer.hidden = !logContainer.hidden;
-}
-
-function submitForm(userData) {
-    saveUserData(userData);
+function submitForm(data) {
+    saveUserData(data);
 
     const form = document.getElementById('register-form');
     form.reset();
