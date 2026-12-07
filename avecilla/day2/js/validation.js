@@ -78,7 +78,7 @@ function validateForm() {
 function validateFirstName() {
     const firstName = document.getElementById('register-first-name').value.trim();
 
-    if (firstName == '') {
+    if (firstName === '') {
         alert('Invalid First Name: Must not be empty!');
         return false;
     }
@@ -99,7 +99,7 @@ function validateFirstName() {
 function validateMiddleInitial() {
     const middleInitial = document.getElementById('register-middle-initial').value.trim();
 
-    if (middleInitial == '') {
+    if (middleInitial === '') {
         return '';
     }
 
@@ -119,7 +119,7 @@ function validateMiddleInitial() {
 function validateLastName() {
     const lastName = document.getElementById('register-last-name').value.trim();
 
-    if (lastName == '') {
+    if (lastName === '') {
         alert('Invalid Last Name: Must not be empty!');
         return false;
     }
@@ -140,7 +140,7 @@ function validateLastName() {
 function validateNickname() {
     const nickname = document.getElementById('register-nickname').value.trim();
 
-    if (nickname == '') {
+    if (nickname === '') {
         alert('Invalid Nickname: Must not be empty!');
         return false;
     }
@@ -162,7 +162,7 @@ function validateNickname() {
 function validateBirthDate() {
     const birthDate = document.getElementById('register-birth-date').value.trim();
 
-    if (birthDate == '') {
+    if (birthDate === '') {
         alert('Invalid Birthdate: Must not be empty!');
         return false;
     }
@@ -198,18 +198,18 @@ function validateBirthDate() {
 
     const today = new Date();
 
-    if (year > today.getFullYear() || (year == today.getFullYear() && month > today.getMonth() + 1) || (year == today.getFullYear() && month == today.getMonth() + 1 && day > today.getDate())) {
+    if (year > today.getFullYear() || (year === today.getFullYear() && month > today.getMonth() + 1) || (year === today.getFullYear() && month === today.getMonth() + 1 && day > today.getDate())) {
         alert('Invalid Birthdate: Date cannot be in the future!');
         return false;
     }
 
-    if ((month == 4 || month == 6 || month == 9 || month == 11) && day > 30) {
+    if ((month === 4 || month === 6 || month === 9 || month === 11) && day > 30) {
         alert('Invalid Birthdate: Selected month only has 30 days!');
         return false;
     }
 
-    if (month == 2) {
-        const isLeapYear = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+    if (month === 2) {
+        const isLeapYear = (year % 4 === 0 && year % 100 != 0) || year % 400 === 0;
         if (day > (isLeapYear ? 29 : 28)) {
             alert('Invalid Birthdate: February does not have that many days!');
             return false;
@@ -222,7 +222,7 @@ function validateBirthDate() {
 function validateContactNumber() {
     const contactNumber = document.getElementById('register-contact-number').value.trim();
 
-    if (contactNumber == '') {
+    if (contactNumber === '') {
         alert('Invalid Contact Number: Must not be empty!');
         return false;
     }
@@ -243,7 +243,7 @@ function validateContactNumber() {
 function validateAddress() {
     const address = document.getElementById('register-address').value.trim();
 
-    if (address == '') {
+    if (address === '') {
         alert('Invalid Address: Must not be empty!');
         return false;
     }
@@ -264,7 +264,7 @@ function validateAddress() {
 function validateUsername() {
     const username = document.getElementById('register-username').value.trim();
 
-    if (username == '') {
+    if (username === '') {
         alert('Invalid Username: Must not be empty!');
         return false;
     }
@@ -292,7 +292,7 @@ function validateUsername() {
 function validateEmail() {
     const email = document.getElementById('register-email').value.trim();
 
-    if (email == '') {
+    if (email === '') {
         alert('Invalid Email: Must not be empty!');
         return false;
     }
@@ -307,8 +307,10 @@ function validateEmail() {
         return false;
     }
 
+    const normalizedEmail = email.toLowerCase();
+
     for (let i = 0; i < users.length; i++) {
-        if (users[i].EMAIL === email) {
+        if (users[i].EMAIL.toLowerCase() === normalizedEmail) {
             alert('Invalid Email: This email is already registered!');
             return false;
         }
@@ -320,7 +322,7 @@ function validateEmail() {
 function validatePassword() {
     const password = document.getElementById('register-password').value;
 
-    if (password == '') {
+    if (password === '') {
         alert('Invalid Password: Must not be empty!');
         return false;
     }

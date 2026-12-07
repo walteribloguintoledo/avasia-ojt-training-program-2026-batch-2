@@ -1,7 +1,3 @@
-// const users = [];
-
-// For me to not register two people repetitively
-
 const users = [
     {
         'FULL NAME': 'Carl Ruselle Avecilla',
@@ -42,22 +38,23 @@ function displayUserData(data) {
     });
 }
 
-function getUserData(username, email) {
+function getUserData(username) {
     let user = null;
 
     for (let i = 0; i < users.length; i++) {
-        if (users[i].USERNAME == username && users[i].EMAIL == email) {
+        if (users[i].USERNAME === username) {
             user = users[i];
             break;
         }
     }
 
-    if (user == null) {
+    if (user === null) {
         console.log('No user found!');
-        return;
+        return null;
     }
 
     console.log(user);
+    return user;
 }
 
 function saveUserData(data) {
@@ -71,13 +68,13 @@ function deleteUserData(username) {
     let userIndex = -1;
 
     for (let i = 0; i < users.length; i++) {
-        if (users[i].USERNAME == username) {
+        if (users[i].USERNAME === username) {
             userIndex = i;
             break;
         }
     }
 
-    if (userIndex == -1) {
+    if (userIndex === -1) {
         console.log('No user found!');
         return;
     }
