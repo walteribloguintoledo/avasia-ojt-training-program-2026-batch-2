@@ -1,4 +1,31 @@
-const users = [];
+// const users = [];
+
+// For me to not register two people repetitively
+
+const users = [
+    {
+        'FULL NAME': 'Carl Ruselle Avecilla',
+        NICKNAME: 'Rusle',
+        'BIRTH DATE': '12-06-2002',
+        AGE: '24',
+        'CONTACT NUMBER': '09158274239',
+        ADDRESS: 'Pasig City',
+        USERNAME: 'rusle',
+        EMAIL: 'rusle@gmail.com',
+        PASSWORD: 'Rusle@123',
+    },
+    {
+        'FULL NAME': 'Chuckie X Chaser',
+        NICKNAME: 'Chuckie',
+        'BIRTH DATE': '12-06-2002',
+        AGE: '24',
+        'CONTACT NUMBER': '09158274239',
+        ADDRESS: 'Cainta Rizal',
+        USERNAME: 'chuckie',
+        EMAIL: 'chuckie@gmail.com',
+        PASSWORD: 'Chuckie@123',
+    },
+];
 
 function displayUserData(data) {
     console.log('=== REGISTRATION VALUES ===');
@@ -13,6 +40,24 @@ function displayUserData(data) {
             element.textContent = value;
         }
     });
+}
+
+function getUserData(username, email) {
+    let user = null;
+
+    for (let i = 0; i < users.length; i++) {
+        if (users[i].USERNAME == username && users[i].EMAIL == email) {
+            user = users[i];
+            break;
+        }
+    }
+
+    if (user == null) {
+        console.log('No user found!');
+        return;
+    }
+
+    console.log(user);
 }
 
 function saveUserData(data) {
@@ -41,30 +86,3 @@ function deleteUserData(username) {
     console.log('=== USER DELETED ===');
     console.log(users);
 }
-
-// For me to not register two people repetitively
-//
-// const users = [
-//     {
-//         'FULL NAME': 'Carl Ruselle Avecilla',
-//         NICKNAME: 'Rusle',
-//         'BIRTH DATE': '12-06-2002',
-//         AGE: '24',
-//         'CONTACT NUMBER': '09158274239',
-//         ADDRESS: 'Pasig City',
-//         USERNAME: 'rusle',
-//         EMAIL: 'rusle@gmail.com',
-//         PASSWORD: 'Rusle@123',
-//     },
-//     {
-//         'FULL NAME': 'Chuckie X Chaser',
-//         NICKNAME: 'Chuckie',
-//         'BIRTH DATE': '12-06-2002',
-//         AGE: '24',
-//         'CONTACT NUMBER': '09158274239',
-//         ADDRESS: 'Cainta Rizal',
-//         USERNAME: 'chuckie',
-//         EMAIL: 'chuckie@gmail.com',
-//         PASSWORD: 'Chuckie@123',
-//     },
-// ];
