@@ -279,6 +279,13 @@ function validateUsername() {
         return false;
     }
 
+    for (let i = 0; i < users.length; i++) {
+        if (users[i].USERNAME === username) {
+            alert('Invalid Username: This username is already registered!');
+            return false;
+        }
+    }
+
     return username;
 }
 
@@ -298,6 +305,13 @@ function validateEmail() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         alert('Invalid Email: Must be a valid email address!');
         return false;
+    }
+
+    for (let i = 0; i < users.length; i++) {
+        if (users[i].EMAIL === email) {
+            alert('Invalid Email: This email is already registered!');
+            return false;
+        }
     }
 
     return email;
