@@ -64,6 +64,7 @@ $(function () {
         const user = localStorage.getItem('currentUser');
         const data = user ? getUserData(user) : null;
 
+        $('#home-greet').text(`Welcome ${data.USERNAME}`);
         $('#home-full-name').text(data['FULL NAME']);
         $('#home-email').text(data.EMAIL);
         $('#home-username').text(data.USERNAME);
