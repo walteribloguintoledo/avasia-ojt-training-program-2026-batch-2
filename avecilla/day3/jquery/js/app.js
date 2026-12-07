@@ -38,6 +38,11 @@ $(function () {
     $loginButton.on('click', (event) => {
         event.preventDefault();
 
+        if (localStorage.getItem('currentUser') !== null) {
+            alert('You cannot log in!');
+            return;
+        }
+
         const credentials = validateLoginForm();
 
         if (!credentials) {
@@ -68,6 +73,15 @@ $(function () {
         $('#home-birth-date').text(data['BIRTH DATE']);
         $('#home-age').text(data.AGE);
     }
+
+    const $logoutButton = $('#logout-button');
+
+    $logoutButton.on('click', (event) => {
+        event.preventDefault();
+
+        localStorage.removeItem('currentUser');
+        window.location.href = './login.html';
+    });
 
     const $searchButton = $('#search-button');
 
