@@ -96,7 +96,7 @@ $(document).ready(function () {
             return;
         }
 
-        const user = JSON.parse(localStorage.getItem(credentials.USERNAME));
+        const user = getUserByUsername(credentials.USERNAME);
 
         if (user && user.PASSWORD === credentials.PASSWORD) {
             localStorage.setItem('currentUser', credentials.USERNAME);
@@ -106,10 +106,32 @@ $(document).ready(function () {
         }
     });
 
+    // === FORGOT PASSWORD === //
+    $(document).on('submit', '#forgot-form', (event) => {
+        event.preventDefault();
+
+        const user = getUserByEmail($('#forgot-email').val().trim());
+
+        if (!user) {
+            alert('Invalid Email');
+            return;
+        }
+
+        const password = validatePassword($('#forgot-new-password').val());
+
+        if (password === false) {
+            return;
+        }
+
+        user.PASSWORD = password;
+        saveUserData(user);
+        hasher('#/login/');
+    });
+
     // === HOME === //
     function populateHome() {
         const user = localStorage.getItem('currentUser');
-        const data = user ? getUserData(user) : null;
+        const data = user ? getUserByUsername(user) : null;
 
         if (!data) {
             return;
@@ -136,7 +158,7 @@ $(document).ready(function () {
     $(document).on('submit', '#search-form', (event) => {
         event.preventDefault();
 
-        const data = getUserData($('#search-username').val().trim()) ?? null;
+        const data = getUserByUsername($('#search-username').val().trim()) ?? null;
 
         if (data === null) {
             alert('No user found!');
@@ -450,7 +472,7 @@ $(document).ready(function () {
             return false;
         }
 
-        if (checkForDuplicate && localStorage.getItem(value) !== null) {
+        if (checkForDuplicate && (value === 'currentUser' || getUserByUsername(value) !== null)) {
             alert('Invalid Username: This username is already registered!');
             return false;
         }
@@ -474,21 +496,9 @@ $(document).ready(function () {
             return false;
         }
 
-        const normalizedValue = value.toLowerCase();
-
-        for (let i = 0; i < localStorage.length; i++) {
-            const key = localStorage.key(i);
-
-            if (key === null || key === 'currentUser') {
-                continue;
-            }
-
-            const user = JSON.parse(localStorage.getItem(key));
-
-            if (user && user.EMAIL === normalizedValue) {
-                alert('Invalid Email: This email is already registered!');
-                return false;
-            }
+        if (getUserByEmail(value)) {
+            alert('Invalid Email: This email is already registered!');
+            return false;
         }
 
         return value;
@@ -549,9 +559,29 @@ $(document).ready(function () {
         });
     }
 
-    function getUserData(username) {
+    function getUserByUsername(username) {
         const user = JSON.parse(localStorage.getItem(username)) ?? null;
         return user;
+    }
+
+    function getUserByEmail(value) {
+        const normalizedValue = value.toLowerCase();
+
+        for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+
+            if (key === null || key === 'currentUser') {
+                continue;
+            }
+
+            const user = getUserByUsername(key);
+
+            if (user && typeof user.EMAIL === 'string' && user.EMAIL.toLowerCase() === normalizedValue) {
+                return user;
+            }
+        }
+
+        return null;
     }
 
     function saveUserData(data) {
@@ -561,7 +591,7 @@ $(document).ready(function () {
     }
 
     function deleteUserData(username) {
-        const user = getUserData(username);
+        const user = getUserByUsername(username);
 
         if (!user) {
             console.log('No user found!');
