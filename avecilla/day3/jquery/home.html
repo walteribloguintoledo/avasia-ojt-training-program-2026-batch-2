@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <title>Home</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous" />
+
+        <style>
+            html {
+                font-family: 'Inter', sans-serif;
+            }
+
+            h1,
+            h2,
+            h3,
+            h4,
+            h5,
+            h6 {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                font-weight: bold;
+            }
+        </style>
+
+        <script src="./js/app.js" defer></script>
+        <script src="./js/validation.js" defer></script>
+        <script src="./js/users.js" defer></script>
+        <script src="./js/utils.js" defer></script>
+    </head>
+    <body class="d-flex justify-content-center align-items-center min-dvh-100" style="background-color: #f8fafc">
+        <main class="d-flex gap-5">
+            <!-- === ACCOUNT DETAILS -->
+            <section class="card gap-3 p-9 shadow" style="background-color: #ffffff; min-width: 40rem; max-height: fit-content">
+                <h1 class="fg-primary fs-xs fw-bold" style="letter-spacing: 0.1rem">ACCOUNT DETAILS</h1>
+
+                <div>
+                    <h1 class="fs-xl">Welcome Chuckie</h1>
+                    <span>Here's a quick look at your account details.</span>
+                </div>
+
+                <div class="border-top mt-3 mb-3"></div>
+
+                <div class="d-grid grid-cols-2 row-gap-4 column-gap-8">
+                    <div class="d-flex flex-column gap-1 p-3 border-bottom">
+                        <h1 class="fg-secondary fs-xs">FULL NAME</h1>
+                        <span id="home-full-name" class="fw-bold">Chuckie X Chaser</span>
+                    </div>
+
+                    <div class="d-flex flex-column gap-1 p-3 border-bottom">
+                        <h1 class="fg-secondary fs-xs">EMAIL</h1>
+                        <span id="home-email" class="fw-bold">chuckie@example.com</span>
+                    </div>
+
+                    <div class="d-flex flex-column gap-1 p-3 border-bottom">
+                        <h1 class="fg-secondary fs-xs">USERNAME</h1>
+                        <span id="home-username" class="fw-bold">Chuckie</span>
+                    </div>
+
+                    <div class="d-flex flex-column gap-1 p-3 border-bottom">
+                        <h1 class="fg-secondary fs-xs">CONTACT NUMBER</h1>
+                        <span id="home-contact" class="fw-bold">123-456-7890</span>
+                    </div>
+
+                    <div class="d-flex flex-column gap-1 p-3 border-bottom">
+                        <h1 class="fg-secondary fs-xs">NICKNAME</h1>
+                        <span id="home-nickname" class="fw-bold">Chuckie</span>
+                    </div>
+
+                    <div class="d-flex flex-column gap-1 p-3 border-bottom">
+                        <h1 class="fg-secondary fs-xs">ADDRESS</h1>
+                        <span id="home-address" class="fw-bold">123 Main Street</span>
+                    </div>
+
+                    <div class="d-flex flex-column gap-1 p-3 border-bottom">
+                        <h1 class="fg-secondary fs-xs">BIRTHDATE</h1>
+                        <span id="home-birth-date" class="fw-bold">December 6, 2002</span>
+                    </div>
+
+                    <div class="d-flex flex-column gap-1 p-3 border-bottom">
+                        <h1 class="fg-secondary fs-xs">AGE</h1>
+                        <span id="home-age" class="fw-bold">23</span>
+                    </div>
+                </div>
+
+                <a href="./login.html" class="btn-solid theme-primary w-100 mt-5 text-center text-decoration-none">Back to Login</a>
+            </section>
+
+            <!-- === ACCOUNT SEARCH -->
+            <section class="card gap-3 p-9 shadow" style="background-color: #ffffff; height: 548.9px">
+                <h1 class="fg-primary fs-xs fw-bold" style="letter-spacing: 0.1rem">ACCOUNT SEARCH</h1>
+
+                <div>
+                    <h1 class="fs-xl">Search for user</h1>
+                    <span>Enter a username to look up an account.</span>
+                </div>
+
+                <div class="border-top mt-3 mb-3"></div>
+
+                <form action="#" method="post">
+                    <label class="form-label" for="search-username">Username</label>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <input id="search-username" class="form-control flex-grow-1" style="background-color: #f8fafc; min-width: 0" name="search-username" type="text" placeholder="Enter username" required />
+                        <button id="search-button" class="btn-solid theme-primary flex-shrink-0" type="submit">Search User</button>
+                    </div>
+                </form>
+
+                <div class="border-top mt-3 mb-3"></div>
+
+                <article id="log-container" class="overflow-y-auto d-flex flex-column gap-3 p-5 border rounded mb-5" style="background-color: #f8fafc">
+                    <div class="d-flex flex-column mb-3">
+                        <h1 class="fg-secondary fs-xs fw-bold">FULL NAME</h1>
+                        <span id="search-full-name-value" class="fs-sm fw-bold">EMPTY</span>
+                    </div>
+
+                    <div class="d-flex flex-column mb-3">
+                        <h1 class="fg-secondary fs-xs fw-bold">NICKNAME</h1>
+                        <span id="search-nickname-value" class="fs-sm fw-bold">EMPTY</span>
+                    </div>
+
+                    <div class="d-flex flex-column mb-3">
+                        <h1 class="fg-secondary fs-xs fw-bold">CONTACT NUMBER</h1>
+                        <span id="search-contact-number-value" class="fs-sm fw-bold">EMPTY</span>
+                    </div>
+
+                    <div class="d-flex flex-column mb-3">
+                        <h1 class="fg-secondary fs-xs fw-bold">ADDRESS</h1>
+                        <span id="search-address-value" class="fs-sm fw-bold">EMPTY</span>
+                    </div>
+
+                    <div class="d-flex flex-column mb-3">
+                        <h1 class="fg-secondary fs-xs fw-bold">BIRTH DATE</h1>
+                        <span id="search-birth-date-value" class="fs-sm fw-bold">EMPTY</span>
+                    </div>
+
+                    <div class="d-flex flex-column mb-3">
+                        <h1 class="fg-secondary fs-xs fw-bold">AGE</h1>
+                        <span id="search-age-value" class="fs-sm fw-bold">EMPTY</span>
+                    </div>
+
+                    <div class="d-flex flex-column mb-3">
+                        <h1 class="fg-secondary fs-xs fw-bold">USERNAME</h1>
+                        <span id="search-username-value" class="fs-sm fw-bold">EMPTY</span>
+                    </div>
+
+                    <div class="d-flex flex-column mb-3">
+                        <h1 class="fg-secondary fs-xs fw-bold">EMAIL</h1>
+                        <span id="search-email-value" class="fs-sm fw-bold">EMPTY</span>
+                    </div>
+
+                    <div class="d-flex flex-column mb-3">
+                        <h1 class="fg-secondary fs-xs fw-bold">PASSWORD</h1>
+                        <span id="search-password-value" class="fs-sm fw-bold">EMPTY</span>
+                    </div>
+                </article>
+            </section>
+        </main>
+
+        <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+
+        <script src="https://code.jquery.com/jquery-4.1.0.min.js" integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk=" crossorigin="anonymous"></script>
+    </body>
+</html>

@@ -1,0 +1,12 @@
+{
+    "Full Name": "Carl Ruselle Avecilla",
+    "Nickname": "Chuckie",
+    "Address": "San Andres, Cainta, Rizal",
+
+    "Hobbies": ["Play video games, Watch movies", "Make games"],
+
+    "School": {
+        "School_1": "Rizal High School",
+        "School_2": "Pamantasan ng Lungsod ng Pasig"
+    }
+}
