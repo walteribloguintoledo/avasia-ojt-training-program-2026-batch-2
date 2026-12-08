@@ -3,32 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
-    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-
+    <title>Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 </head>
-<body>
+<body class="bg-body-tertiary">
+    <main class="container py-5">
+        <header class="mb-4">
+            <h1 class="display-5 fw-bold">Login</h1>
+        </header>
 
-    <div class="lg:container">
-        <form action="">
-            <h1>LOGIN</h1>
-            <div class="form-field">
-                <label for="username" class="form-label">Username</label>
-                <input class="form-control" id="username">
+        <section class="card shadow-sm border-0 rounded-4" aria-labelledby="login-heading">
+            <div class="card-body p-4 p-lg-5">
+                <h2 id="login-heading" class="h3 mb-4">Welcome back</h2>
+                <form action="">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <input class="form-control" type="text" id="username" name="username" autocomplete="username">
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input class="form-control" type="text" id="email" name="email" autocomplete="email">
+                    </div>
+                    <div class="mb-4">
+                        <label for="password" class="form-label">Password</label>
+                        <input class="form-control" type="text" id="password" name="password" autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary px-4">Login</button>
+                </form>
+                <p class="text-secondary mt-4 mb-0">Don't have an account? <a href="signup.html" class="link-primary">Sign up</a></p>
             </div>
-            <div class="form-field">
-                <label for="email" class="form-label">Email</label>
-                <input class="form-control" id="email">
-            </div>
-            <div class="form-field">
-                <label for="password" class="form-label">Password</label>
-                <input class="form-control" id="password">
-            </div>
-            <p class="h4">Don't have an account? <a href="signup.html">Sign up</a></p>
-            <button type="submit" class="btn btn-primary">Login</button>
-        </form>        
-    </div>
-
+        </section>
+    </main>
 </body>
 </html>

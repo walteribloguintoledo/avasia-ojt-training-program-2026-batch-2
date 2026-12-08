@@ -3,213 +3,250 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
-    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-    
+    <title>Create an account</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 </head>
 <body>
+    <main class="container py-5">
+        <header class="mb-4">
+            <h1 class="display-5 fw-bold">Sign Up</h1>
+        </header>
 
-    <div class="lg:container">
-        <form action="" name="signup" onsubmit="return validateForm();">
-            <h1>SIGNUP</h1>
-            <div class="form-field">
-                <label for="full-name" class="form-label">Full Name</label>
-                <input class="form-control" id="full-name" name="fullname">
+        <section class="card shadow-sm border-0 rounded-4 mb-4" aria-labelledby="signup-heading">
+            <div class="card-body p-4 p-lg-5">
+            <form name="signup" onsubmit="return validateForm();" novalidate>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="full-name" class="form-label">Full name</label>
+                        <input class="form-control" type="text" id="full-name" name="fullname" autocomplete="name" placeholder="e.g. Alex Rivera">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="nickname" class="form-label">Nickname</label>
+                        <input class="form-control" type="text" id="nickname" name="nickname" placeholder="What should we call you?">
+                    </div>
+                    <div class="col-12">
+                        <label for="address" class="form-label">Address</label>
+                        <input class="form-control" type="text" id="address" name="address" autocomplete="street-address" placeholder="Your complete address">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="birthday" class="form-label">Birthday</label>
+                        <input class="form-control" type="text" id="birthday" name="birthday" autocomplete="bday" placeholder="YYYY-MM-DD">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="contact" class="form-label">Contact number</label>
+                        <input class="form-control" type="text" id="contact" name="contact" inputmode="numeric" autocomplete="tel" placeholder="11 digits">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="username" class="form-label">Username</label>
+                        <input class="form-control" type="text" id="username" name="username" autocomplete="username" placeholder="Choose a unique username">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="email" class="form-label">Email</label>
+                        <input class="form-control" type="text" id="email" name="email" autocomplete="email" placeholder="you@example.com">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="password" class="form-label">Password</label>
+                        <input class="form-control" type="text" id="password" name="password" autocomplete="new-password" placeholder="At least 8 characters">
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button class="btn btn-primary px-4" type="submit">Create account</button>
+                </div>
+            </form>
             </div>
-            <div class="form-field">
-                <label for="nickname" class="form-label">Nickname</label>
-                <input class="form-control" id="nickname" name="nickname">
+        </section>
+
+        <section class="card shadow-sm border-0 rounded-4 mb-4" aria-labelledby="search-heading">
+            <div class="card-body p-4 p-lg-5">
+            <div class="mb-4">
+                <h2 id="search-heading" class="h3">Find a user</h2>
+                <p class="text-secondary mb-0">Enter the username and password used during signup.</p>
             </div>
-            <div class="form-field">
-                <label for="address" class="form-label">Address</label>
-                <input class="form-control" id="address" name="address">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label for="search-username" class="form-label">Username</label>
+                    <input class="form-control" type="text" id="search-username" autocomplete="username" placeholder="Username">
+                </div>
+                <div class="col-md-5">
+                    <label for="search-password" class="form-label">Password</label>
+                    <input class="form-control" type="text" id="search-password" autocomplete="current-password" placeholder="Password">
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button class="btn btn-secondary" type="button" onclick="searchUser()">Search</button>
+                </div>
             </div>
-            <div class="form-field">
-                <label for="birthday" class="form-label">Birthday</label>
-                <input class="form-control" id="birthday" name="birthday">
+            <p id="search-result" class="mt-3 mb-0 text-secondary" role="status" aria-live="polite"></p>
             </div>
-            <div class="form-field">
-                <label for="contact" class="form-label">Contact Number</label>
-                <input class="form-control" id="contact" name="contact">
+        </section>
+
+        <section class="card shadow-sm border-0 rounded-4" aria-labelledby="data-heading">
+            <div class="card-body p-4 p-lg-5">
+            <div class="mb-4">
+                <h2 id="data-heading" class="h3">Saved data</h2>
+                <p id="data-caption" class="text-secondary mb-0">Signups are shown here. Search to filter both views to one user.</p>
             </div>
-            <div class="form-field">
-                <label for="username" class="form-label">Username</label>
-                <input class="form-control" id="username" name="username">
+            <div class="row g-3">
+                <section class="col-lg-6" aria-labelledby="array-heading">
+                    <div class="border rounded-3 overflow-hidden h-100">
+                    <h3 id="array-heading" class="h6 bg-body-tertiary border-bottom p-3 mb-0">Array</h3>
+                    <pre id="input-array" class="p-3 mb-0 text-secondary text-wrap">No signups yet.</pre>
+                    </div>
+                </section>
+                <section class="col-lg-6" aria-labelledby="object-heading">
+                    <div class="border rounded-3 overflow-hidden h-100">
+                    <h3 id="object-heading" class="h6 bg-body-tertiary border-bottom p-3 mb-0">Object</h3>
+                    <pre id="input-object" class="p-3 mb-0 text-secondary text-wrap">No signups yet.</pre>
+                    </div>
+                </section>
             </div>
-            <div class="form-field">
-                <label for="email" class="form-label">Email</label>
-                <input class="form-control" id="email" name="email">
             </div>
-            <div class="form-field">
-                <label for="password" class="form-label">Password</label>
-                <input class="form-control" id="password" name="password">
-            </div>
-            <button type="submit" class="btn btn-primary" >Sign Up</button>
-            <div class="container" id="input-array"></div>
-            <div class="container" id="input-object"></div>
-        </form>        
-    </div>
-<script>
+        </section>
+    </main>
 
-const savedInputs = [];
-const objInputs = {};
+    <script>
+        const savedInputs = [];
+        const objInputs = {};
 
-function formArray() {
-    const inputs = document.querySelectorAll(".form-control");
-    const values = [];
+        function formArray() {
+            const form = document.forms["signup"];
+            return [
+                form.fullname.value.trim(),
+                form.nickname.value.trim(),
+                form.address.value.trim(),
+                form.birthday.value,
+                form.contact.value.trim(),
+                form.username.value.trim(),
+                form.email.value.trim(),
+                form.password.value
+            ];
+        }
 
-    inputs.forEach(input => {
-        values.push(input.value);
-    });
+        function formObject() {
+            const form = document.forms["signup"];
+            return {
+                fullname: form.fullname.value.trim(),
+                nickname: form.nickname.value.trim(),
+                address: form.address.value.trim(),
+                birthday: form.birthday.value,
+                contact: form.contact.value.trim(),
+                username: form.username.value.trim(),
+                email: form.email.value.trim(),
+                password: form.password.value
+            };
+        }
 
-    return values;
-}
+        function renderData(arrayRecords = savedInputs, objectRecords = objInputs) {
+            const arrayOutput = document.getElementById("input-array");
+            const objectOutput = document.getElementById("input-object");
+            const arrayList = Array.isArray(arrayRecords[0]) ? arrayRecords : (arrayRecords.length ? [arrayRecords] : []);
+            const objectEntries = Array.isArray(objectRecords)
+                ? objectRecords.map((record, index) => [`submission${index + 1}`, record])
+                : Object.entries(objectRecords);
 
-function formObject() {
-    const inputs = document.querySelectorAll(".form-control");
-    const obj = {};
+            arrayOutput.textContent = arrayList.length
+                ? `Number of records: ${arrayList.length}\n${JSON.stringify(arrayList, null, 2)}`
+                : "No matching signup data.";
+            objectOutput.textContent = objectEntries.length
+                ? JSON.stringify(Object.fromEntries(objectEntries), null, 2)
+                : "No matching signup data.";
+        }
 
-    inputs.forEach(input => {
-        obj[input.id] = input.value;
-    });
+        function searchUser() {
+            const username = document.getElementById("search-username").value.trim();
+            const password = document.getElementById("search-password").value;
+            const result = document.getElementById("search-result");
+            const caption = document.getElementById("data-caption");
 
-    return obj;
-}
+            result.className = "mt-3 mb-0 text-secondary";
+            if (!username || !password) {
+                result.textContent = "Enter both a username and password to search.";
+                result.classList.add("text-danger");
+                return;
+            }
 
-function displayFormObject() {
-    const submissionKey = `submission${Object.keys(objInputs).length + 1}`;
-    objInputs[submissionKey] = formObject();
+            const normalizedUsername = username.toLowerCase();
+            const arrayMatch = savedInputs.find(values =>
+                values[5].toLowerCase() === normalizedUsername && values[7] === password
+            );
+            const objectEntry = Object.entries(objInputs).find(([, user]) =>
+                user.username.toLowerCase() === normalizedUsername && user.password === password
+            );
 
-    const output = document.createElement("pre");
-    output.textContent = JSON.stringify(objInputs, null, 2);
-    document.getElementById("input-object").replaceChildren(output);
-}
+            if (arrayMatch && objectEntry) {
+                result.textContent = `User found: ${objectEntry[1].username}`;
+                result.classList.add("text-success");
+                caption.textContent = `Showing only the signup for ${objectEntry[1].username}.`;
+                renderData([arrayMatch], { [objectEntry[0]]: objectEntry[1] });
+            } else {
+                result.textContent = "No user found with that username and password.";
+                result.classList.add("text-danger");
+                caption.textContent = "No matching user. The data views show no records.";
+                renderData([], {});
+            }
+        }
 
-function displayFormArray() {
-    const output = document.createElement("pre");
-    output.textContent =
-        `Number of submissions: ${savedInputs.length}\n` +
-        JSON.stringify(savedInputs, null, 2);
+        function validateForm() {
+            const form = document.forms["signup"];
+            const values = formArray();
+            const [fullname, nickname, address, birthday, contact, username, email, password] = values;
 
-    document.getElementById("input-array").replaceChildren(output);
-}
+            if (values.some(value => value === "")) {
+                alert("Please fill out all fields.");
+                return false;
+            }
+            if (!/^[a-zA-Z\s]+$/.test(fullname) || !/^[a-zA-Z\s]+$/.test(nickname)) {
+                alert("Full name and nickname must contain only letters and spaces.");
+                return false;
+            }
+            if (address.length < 30) {
+                alert("Address must be at least 30 characters long.");
+                return false;
+            }
+            const dateParts = birthday.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            const birthDate = dateParts
+                ? new Date(Number(dateParts[1]), Number(dateParts[2]) - 1, Number(dateParts[3]))
+                : null;
+            const isRealDate = birthDate &&
+                birthDate.getFullYear() === Number(dateParts[1]) &&
+                birthDate.getMonth() === Number(dateParts[2]) - 1 &&
+                birthDate.getDate() === Number(dateParts[3]);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            if (!isRealDate || birthDate >= today) {
+                alert("Enter a valid birthday before today.");
+                return false;
+            }
+            if (!/^\d{11}$/.test(contact)) {
+                alert("Contact number must be exactly 11 digits.");
+                return false;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert("Please enter a valid email address.");
+                return false;
+            }
+            if (password.length < 8 || !/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[0-9]/.test(password) || !/[\W_]/.test(password)) {
+                alert("Password must be at least 8 characters and include uppercase, lowercase, number, and special character.");
+                return false;
+            }
 
-function validateForm(){
-    
-    let fullname = document.forms["signup"]["fullname"].value;
-    let nickname = document.forms["signup"]["nickname"].value;
-    let address = document.forms["signup"]["address"].value;
-    let birthday = document.forms["signup"]["birthday"].value;
-    let contact = document.forms["signup"]["contact"].value;
-    let username = document.forms["signup"]["username"].value;
-    let email = document.forms["signup"]["email"].value;
-    let password = document.forms["signup"]["password"].value;
-    const yesterday = new Date();
-    yesterday.setDate(yesterday.getDate() - 1);
+            const usernameTaken = Object.values(objInputs).some(user =>
+                user.username.toLowerCase() === username.toLowerCase()
+            );
+            if (usernameTaken) {
+                alert("That username is already taken. Please choose a unique username.");
+                form.username.focus();
+                return false;
+            }
 
-    const year = parseInt(birthday.split("-")[0]);
-    const month = parseInt(birthday.split("-")[1]) - 1;
-    const day = parseInt(birthday.split("-")[2]);
-
-
-    // Blank field validation
-
-    if (fullname == "" || nickname == "" || address == "" || birthday == "" || contact == "" || username == "" || email == "" || password == ""){
-        alert("Please fill out all fields.");
-        return false;
-    }
-
-    // Full name and nickname validation
-
-    if (!fullname.match(/^[a-zA-Z\s]+$/) || !nickname.match(/^[a-zA-Z\s]+$/)) {
-        alert("Full name must contain only letters and spaces.");
-        return false;
-    }
-
-    // Address validation
-
-    if (address.length < 30) {
-        alert("Address must be at least 30 characters long.");
-        return false;
-    }
-
-    // Birthday validation
-
-    if (!birthday.match(/^\d{4}-\d{2}-\d{2}$/)) {
-        alert("Birthday must be in the format YYYY-MM-DD.");
-        return false;
-    }
-
-    if (birthday >= yesterday.toISOString().split("T")[0]) {
-        alert("Birthday cannot be in the future or present date");
-        return false;
-    }
-
-    // Contact number validation
-
-    if (contact.length != 11 && !contact.match(/^\d+$/)) {
-        alert("Contact number must be 11 digits.");
-        return false;
-    }
-
-    // Email validation
-
-    if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
-        alert("Please enter a valid email address.");
-        return false;
-    }
-
-    // Password validation
-
-    if (password.length < 8) {
-        alert("Password must be at least 8 characters long.");
-        return false;
-    }
-    if (!password.match(/[A-Z]/)) {
-        alert("Password must contain at least one uppercase letter.");
-        return false;
-    }
-    if (!password.match(/[a-z]/)) {
-        alert("Password must contain at least one lowercase letter.");
-        return false;
-    }
-    if (!password.match(/[0-9]/)) {
-        alert("Password must contain at least one number.");
-        return false;
-    }
-    if (!password.match(/[\W_]/)) {
-        alert("Password must contain at least one special character.");
-        return false;
-    }
-
-    console.log(fullname + " " + nickname + " " + birthday + " " + contact + " " + username + " " + email + " " + password);
-
-    savedInputs.push(formArray());
-    displayFormArray();
-    displayFormObject();
-    return false;
-}
-
-function getAge(birthday) {
-    const today = new Date();
-    const parts = birthday.split('-');
-    if (parts.length !== 3) {
-        throw new Error('Invalid date format. Expected format: YYYY-MM-DD');
-    }
-    const month = parseInt(parts[1], 10);
-    const day = parseInt(parts[2], 10);
-    const year = parseInt(parts[0], 10);
-    const birthDate = new Date(year, month - 1, day);
-    let age = today.getFullYear() - birthDate.getFullYear();
-    const monthDiff = today.getMonth() - birthDate.getMonth();
-    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
-        age--;
-    }
-    return age;
-}
-
-</script>
-
+            savedInputs.push(values);
+            const submissionKey = `submission${Object.keys(objInputs).length + 1}`;
+            objInputs[submissionKey] = formObject();
+            renderData();
+            document.getElementById("search-result").textContent = "";
+            document.getElementById("data-caption").textContent = "Signups are shown here. Search to filter both views to one user.";
+            form.reset();
+            return false;
+        }
+    </script>
 </body>
 </html>
