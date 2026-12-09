@@ -19,6 +19,7 @@
             }
         });
 
+        document.getElementById("dataSearch").addEventListener("input", datacontainer);
 
         
         function validate() {
@@ -146,7 +147,7 @@
         }
 
         function displayArray(age) {
-            const inputData = document.querySelectorAll(".form-control");
+            const inputData = document.querySelectorAll("#registerForm .form-control");
             const dataArray = Array.from(inputData).map(input => input.value);
 
             dataArray.push(age); // Add age to the array
@@ -154,7 +155,7 @@
         }
 
         function displayObject(age) {
-            const inputData = document.querySelectorAll(".form-control");
+            const inputData = document.querySelectorAll("#registerForm .form-control");
             const dataObject = {};
             
             inputData.forEach(input => {
@@ -166,22 +167,21 @@
 
 
         function datacontainer() {
-            const datacontainer = document.getElementById("datacontainer");
+            const searchTerm = document.getElementById("dataSearch").value.trim().toLowerCase();
+            const usernameIndex = Array.from(document.querySelectorAll("#registerForm .form-control"))
+                .findIndex(input => input.name === "username");
+            const matchingArrays = userdatamatrixarr.filter(user =>
+                String(user[usernameIndex] || "").toLowerCase().includes(searchTerm)
+            );
+            const matchingObjects = userdatamatrixobj.student.filter(user =>
+                user.username.toLowerCase().includes(searchTerm)
+            );
 
-           
-            datacontainer.innerHTML = `
-                <div class="output-container">
-                    <div class="output-section">
-                        <H3>Array Output:</H3>
-                        <pre id="arrayoutput">[]</pre>
-                    </div>
-                    <div class="output-section">
-                        <H3>Object Output:</H3>
-                        <pre id="objectoutput">{}</pre>
-                    </div>
-
-                </div>
-            `;
-            document.getElementById("arrayoutput").textContent = JSON.stringify(userdatamatrixarr, null, 4);
-            document.getElementById("objectoutput").textContent = JSON.stringify(userdatamatrixobj, null, 4);
+            document.getElementById("arrayoutput").textContent = JSON.stringify(matchingArrays, null, 4);
+            document.getElementById("objectoutput").textContent = JSON.stringify({ student: matchingObjects }, null, 4);
+            document.getElementById("searchStatus").textContent = searchTerm && matchingObjects.length === 0
+                ? "No users found."
+                : `Showing ${matchingObjects.length} user${matchingObjects.length === 1 ? "" : "s"}.`;
         }
+
+        datacontainer();

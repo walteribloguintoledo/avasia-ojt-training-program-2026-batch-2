@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPA</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    
+    <section class="Login">
+        <form>
+            <h1>Login</h1>
+            <p>Please enter your username and password to login.</p>
+            <label for="username">Username:</label><br>
+            <input placeholder="Username" id="lusername"><br>
+            <label for="email">Email:</label><br>
+            <input placeholder="Email" id="lemail"><br>
+            <label for="password">Password:</label><br>
+            <input placeholder="Password" id="lpassword"><br>
+            <div class="submit-container">
+                <input type="submit" value="Login" class="submit-login">
+            </div>
+        </form>
+    </section>
+    <section class="Register">
+        <form>
+            <h1>Register</h1>
+            <p>Please input the correct information.</p>
+            <label for="fullname">Full Name:</label><br>
+            <input placeholder="Full Name" id="fullname"><br>
+            <label for="nickname">Nickname:</label><br>
+            <input placeholder="Nickname" id="nickname"><br>
+            <label for="address">Address:</label><br>
+            <input placeholder="Address" id="address"><br>
+            <label for="birthday" id="birthday_input">Birthday:</label><br>
+            <input placeholder="Birthday" id="birthday"><br>
+            <label for="contact">Contact No.:</label><br>
+            <input placeholder="Contact No." id="contact"><br>
+            <label for="username">Username:</label><br>
+            <input placeholder="Username" id="username"><br>
+            <label for="email">Email:</label><br>
+            <input placeholder="Email" id="email"><br>
+            <label for="password">Password:</label><br>
+            <input placeholder="Password" id="password"><br>
+            <label for="confirmpass">Confirm Password:</label><br>
+            <input placeholder="Confirm Password" id="confirmpass"><br>
+            <div class="submit-container">
+                <input type="submit" value="Register" class="submit-register" onclick="handleSubmit()">
+            </div>
+            <button onclick="getValues()">Get Values</button>
+        </form>
+        <div class="container">
+            <form>
+                <h1>View inputted information</h1>
+                <label for="vfullname">Full Name:</label>
+                <p id="vfullname" readonly ><br></p>
+                <label for="vnickname">Nickname:</label>
+                <p id="vnickname" readonly ><br></p>
+                <label for="vaddress">Address:</label>
+                <p id="vaddress" readonly ><br></p>
+                <label for="vbirthday">Birthday:</label>
+                <p id="vbirthday" readonly ><br></p>
+                <label for="vcontact">Contact No.:</label>
+                <p id="vcontact" readonly ><br></p>
+                <label for="vusername">Username:</label>
+                <p id="vusername" readonly ><br></p>
+                <label for="vemail">Email:</label>
+                <p id="vemail" readonly ><br></p>
+                <label for="vpassword">Password:</label>
+                <p id="vpassword" readonly ><br></p>
+                <label for="vconfirmpass">Confirm Password:</label>
+                <p id="vconfirmpass" readonly ><br></p>
+            </form>
+        </div>
+    </section>
+    <section class="Homepage">
+        <h1>Welcome to the Homepage</h1>
+        
+        <div class="content">
+            <p>Enjoy your stay!</p>
+            <p>This is a simple homepage for the application. Created by Karl Louis M. Pineda of BSIT - 4E.</p>
+            <p>Here! Have a cat picture.</p>
+            <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y2F0fGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60" alt="Cat" width="400">
+        </div>
+        
+    </section>
+</body>
+</html>

@@ -118,6 +118,17 @@ body {
             margin-bottom: 10px;
         }
 
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto 15px;
+        }
+
+        .data-search {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
         .output-section pre {
             white-space: pre-wrap; 
             word-wrap: break-word; 

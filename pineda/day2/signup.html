@@ -68,7 +68,21 @@
                 <button type="submit" class="btn btn-primary">Submit</button>
             </div>
             <div class="datacontainer" id="datacontainer">
-                
+                <div class="search-container">
+                    <label for="dataSearch">Search by username:</label>
+                    <input type="search" class="data-search" id="dataSearch" placeholder="Enter a username">
+                    <p id="searchStatus" role="status"></p>
+                </div>
+                <div class="output-container">
+                    <div class="output-section">
+                        <h3>Array Output:</h3>
+                        <pre id="arrayoutput">[]</pre>
+                    </div>
+                    <div class="output-section">
+                        <h3>Object Output:</h3>
+                        <pre id="objectoutput">{"student":[]}</pre>
+                    </div>
+                </div>
             </div>
             <a href="login.html">Already have an account? Login here.</a>
         </form>

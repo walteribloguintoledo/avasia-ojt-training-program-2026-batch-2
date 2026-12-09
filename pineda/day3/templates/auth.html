@@ -1,0 +1,124 @@
+<script type="text/template" id="login">
+    <div class="row">
+        <form id="loginForm">
+            <h1>Login</h1>
+            <p>Please enter your username and password to login.</p>
+            <div class="row">
+                <div class="col">
+                    <label for="username">Username:</label>
+                    <input placeholder="Username" class="form-control" id="username" name="username">
+                </div>
+                <div class="col">
+                    <label for="email">Email:</label>
+                    <input placeholder="Email" class="form-control" id="email" name="email">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <label for="password">Password:</label>
+                    <input placeholder="Password" class="form-control" id="password" name="password">
+                </div>
+            </div>
+            <div class="submit-container">
+                <input type="submit" value="Login" class="submit-login">
+            </div>
+            <a href="#/signup/">Don't have an account? Sign up here.</a>
+        </form>
+    </div>
+</script>
+
+<script type="text/template" id="signup">
+    <div class="row">
+        <div class="container">
+            <form id="registerForm">
+                <h1>Register</h1>
+                <p>Please input the correct information.</p>
+                <div class="row">
+                    <div class="col">
+                    <label for="fullname">Full Name:</label>
+                    <input placeholder="Full Name" class="form-control" id="fullname" name="fullname">
+                </div>
+                <div class="col">
+                    <label for="nickname">Nickname:</label>
+                    <input placeholder="Nickname" class="form-control" id="nickname" name="nickname">
+                </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <label for="address">Address:</label>
+                        <input placeholder="Address" class="form-control" id="address" name="address">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <label for="birthday">Birthday:</label>
+                        <input placeholder="DD/MM/YYYY" class="form-control" id="birthday" name="birthday">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <label for="contact">Contact No.:</label>
+                        <input placeholder="Contact No." class="form-control" id="contact" name="contact">
+                    </div>
+                    <div class="col">
+                        <label for="username">Username:</label>
+                        <input placeholder="Username" class="form-control" id="username" name="username">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <label for="email">Email:</label>
+                        <input placeholder="Email" class="form-control" id="email" name="email">
+                    </div>
+                    <div class="col">
+                        <label for="password">Password:</label>
+                        <input placeholder="Password" class="form-control" id="password" name="password">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <label for="confirmpass">Confirm Password:</label>
+                        <input placeholder="Confirm Password" class="form-control" id="confirmpass" name="confirmpass">
+                    </div>
+                </div>
+                <div class="submit-container">
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+                <div class="datacontainer" id="datacontainer">
+                    
+                </div>
+            <a href="#/login/">Already have an account? Login here.</a>
+            </form>
+        </div>
+    </div>
+</script>
+
+<script type="text/template" id="logout">
+    <div class="row">
+        <h1>Logout</h1>
+        <p>You have been logged out successfully.</p>
+        <a href="#/login/">Click here to login again.</a>
+    </div>
+</script>
+
+<script type="text/template" id="homepage">
+    <div class="row">
+        <h1>Welcome to the Homepage</h1>
+        
+        <div class="content">
+            <p>Enjoy your stay!</p>
+            <p>This is a simple homepage for the application. Created by Karl Louis M. Pineda of BSIT - 4E.</p>
+            <p>Here! Have a cat picture.</p>
+            <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y2F0fGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60" alt="Cat" width="400">
+        </div>
+        <a href="#/logout/">Logout.</a>
+    </div>
+</script>
+
+<script type="text/template" id="404">
+    <div class="row">
+        <h1>404 - Page Not Found</h1>
+        <p>The page you are looking for does not exist.</p>
+        <a href="#/login/">Click here to go back to the login page.</a>
+    </div>
+</script>
