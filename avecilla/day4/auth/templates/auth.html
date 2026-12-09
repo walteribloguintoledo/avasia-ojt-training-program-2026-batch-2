@@ -1,0 +1,304 @@
+<script type="text/template" id="login">
+    <div class="row justify-content-center">
+        <main class="col-12 lg:col-4">
+            <section class="card gap-3 p-4 sm:p-9 shadow w-100" style="background-color: #ffffff">
+                <h1 class="fg-primary fs-xs" style="letter-spacing: 0.1rem">ACCOUNT LOGIN</h1>
+
+                <div>
+                    <h1 class="fs-xl">Welcome back!</h1>
+                    <span>Log in to continue.</span>
+                </div>
+
+                <div class="border-top mt-3 mb-3"></div>
+
+                <form id="login-form" action="#" method="post">
+                    <div class="mb-3">
+                        <label class="form-label" for="login-username">Username</label>
+                        <input id="login-username" class="form-control" style="background-color: #f8fafc" name="login-username" type="text" placeholder="Enter your username" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="login-password">Password</label>
+                        <input id="login-password" class="form-control" style="background-color: #f8fafc" name="login-password" type="text" placeholder="Enter your password" required />
+                    </div>
+
+                    <span class="d-block form-text mb-5 text-end">Forgot your password? <a class="text-decoration-none" href="#/forgot-password/">Click here</a> to reset it.</span>
+
+                    <button id="login-button" class="btn-solid theme-primary w-100 mb-3" type="submit">Login</button>
+
+                    <span class="d-block form-text text-center">Don't have an account? <a class="text-decoration-none" href="#/signup/">Click here</a> to register.</span>
+                </form>
+            </section>
+        </main>
+    </div>
+</script>
+
+<script type="text/template" id="signup">
+    <div class="row justify-content-center">
+        <main class="col-12 lg:col-7 xl:col-6">
+            <section class="card gap-3 p-4 sm:p-9 shadow w-100" style="background-color: #ffffff">
+                <h1 class="fg-primary fs-xs fw-bold" style="letter-spacing: 0.1rem">ACCOUNT REGISTRATION</h1>
+
+                <div>
+                    <h1 class="fs-xl">Let's get started!</h1>
+                    <span>Fill in the details below to get started.</span>
+                </div>
+
+                <div class="border-top mt-3 mb-3"></div>
+
+                <form id="register-form" action="#" method="post">
+                    <div class="row row-cols-1 sm:row-cols-3 g-3 mb-3">
+                        <div class="col">
+                            <label class="form-label" for="register-first-name">First Name <span class="fg-danger">*</span></label>
+                            <input id="register-first-name" class="form-control" style="background-color: #f8fafc" name="register-first-name" type="text" placeholder="Enter your first name" required />
+                        </div>
+
+                        <div class="col">
+                            <label class="form-label" for="register-middle-initial">Middle Initial</label>
+                            <input id="register-middle-initial" class="form-control" style="background-color: #f8fafc" name="register-middle-initial" type="text" placeholder="Enter your middle initial" />
+                        </div>
+
+                        <div class="col">
+                            <label class="form-label" for="register-last-name">Last Name <span class="fg-danger">*</span></label>
+                            <input id="register-last-name" class="form-control" style="background-color: #f8fafc" name="register-last-name" type="text" placeholder="Enter your last name" required />
+                        </div>
+                    </div>
+
+                    <div class="row row-cols-1 sm:row-cols-3 g-3 mb-3">
+                        <div class="col">
+                            <label class="form-label" for="register-nickname">Nickname <span class="fg-danger">*</span></label>
+                            <input id="register-nickname" class="form-control" style="background-color: #f8fafc" name="register-nickname" type="text" placeholder="Enter your nickname" required />
+                        </div>
+
+                        <div class="col">
+                            <label class="form-label" for="register-birth-date">Birth Date <span class="fg-danger">*</span></label>
+                            <input id="register-birth-date" class="form-control" style="background-color: #f8fafc" name="register-birth-date" type="text" placeholder="MM-DD-YYYY" required />
+                        </div>
+
+                        <div class="col">
+                            <label class="form-label" for="register-contact-number">Contact Number <span class="fg-danger">*</span></label>
+                            <input id="register-contact-number" class="form-control" style="background-color: #f8fafc" name="register-contact-number" type="text" placeholder="Enter your contact number" required />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="register-address">Address <span class="fg-danger">*</span></label>
+                        <input id="register-address" class="form-control" style="background-color: #f8fafc" name="register-address" type="text" placeholder="Enter your address" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="register-username">Username <span class="fg-danger">*</span></label>
+                        <input id="register-username" class="form-control" style="background-color: #f8fafc" name="register-username" type="text" placeholder="Enter your username" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="register-email">Email <span class="fg-danger">*</span></label>
+                        <input id="register-email" class="form-control" style="background-color: #f8fafc" name="register-email" type="text" placeholder="Enter your email" required />
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="form-label" for="register-password">Password <span class="fg-danger">*</span></label>
+                        <input id="register-password" class="form-control" style="background-color: #f8fafc" name="register-password" type="text" placeholder="Enter your password" required />
+                    </div>
+
+                    <article id="log-container" class="overflow-y-auto d-flex flex-column gap-3 p-5 border rounded mb-5" style="background-color: #f8fafc; height: 8rem" hidden>
+                        <h1 class="fg-primary fs-sm fw-bold" style="letter-spacing: 0.1rem">Printed Values</h1>
+
+                        <div class="border-top mb-3"></div>
+
+                        <div class="d-flex flex-column mb-3">
+                            <h1 class="fg-secondary fs-xs fw-bold">FULL NAME</h1>
+                            <span id="register-full-name-value" class="fs-sm fw-bold">Chuckie X Chaser</span>
+                        </div>
+
+                        <div class="d-flex flex-column mb-3">
+                            <h1 class="fg-secondary fs-xs fw-bold">NICKNAME</h1>
+                            <span id="register-nickname-value" class="fs-sm fw-bold">Chuckie</span>
+                        </div>
+
+                        <div class="d-flex flex-column mb-3">
+                            <h1 class="fg-secondary fs-xs fw-bold">CONTACT NUMBER</h1>
+                            <span id="register-contact-number-value" class="fs-sm fw-bold">09123456789</span>
+                        </div>
+
+                        <div class="d-flex flex-column mb-3">
+                            <h1 class="fg-secondary fs-xs fw-bold">ADDRESS</h1>
+                            <span id="register-address-value" class="fs-sm fw-bold">123 Main Street</span>
+                        </div>
+
+                        <div class="d-flex flex-column mb-3">
+                            <h1 class="fg-secondary fs-xs fw-bold">BIRTH DATE</h1>
+                            <span id="register-birth-date-value" class="fs-sm fw-bold">12-06-2002</span>
+                        </div>
+
+                        <div class="d-flex flex-column mb-3">
+                            <h1 class="fg-secondary fs-xs fw-bold">AGE</h1>
+                            <span id="register-age-value" class="fs-sm fw-bold">12</span>
+                        </div>
+
+                        <div class="d-flex flex-column mb-3">
+                            <h1 class="fg-secondary fs-xs fw-bold">USERNAME</h1>
+                            <span id="register-username-value" class="fs-sm fw-bold">Chuckie</span>
+                        </div>
+
+                        <div class="d-flex flex-column mb-3">
+                            <h1 class="fg-secondary fs-xs fw-bold">EMAIL</h1>
+                            <span id="register-email-value" class="fs-sm fw-bold">chuckie@example.com</span>
+                        </div>
+
+                        <div class="d-flex flex-column mb-3">
+                            <h1 class="fg-secondary fs-xs fw-bold">PASSWORD</h1>
+                            <span id="register-password-value" class="fs-sm fw-bold">password</span>
+                        </div>
+                    </article>
+
+                    <button id="register-button" class="btn-solid theme-primary w-100 mb-3" type="submit">Print Value</button>
+
+                    <span class="d-block form-text text-center">Already have an account? <a class="text-decoration-none" href="#/login/">Click here</a> to log in.</span>
+                </form>
+            </section>
+        </main>
+    </div>
+</script>
+
+<script type="text/template" id="logout">
+    <div class="row justify-content-center">
+        <main class="col-12 lg:col-7 xl:col-6 d-flex flex-wrap justify-content-center gap-5">
+            <section class="card gap-3 p-4 sm:p-9 shadow w-100" style="background-color: #ffffff">
+                <h1 class="fg-primary fs-xs fw-bold" style="letter-spacing: 0.1rem">ACCOUNT DETAILS</h1>
+
+                <div>
+                    <h1 id="home-greet" class="fs-xl">Welcome Chuckie</h1>
+                    <span>Here's a quick look at your account details.</span>
+                </div>
+
+                <div class="border-top mt-3 mb-3"></div>
+
+                <div class="row row-cols-1 sm:row-cols-2 g-3">
+                    <div class="col d-flex flex-column gap-1 p-3 border-bottom">
+                        <h1 class="fg-secondary fs-xs">FULL NAME</h1>
+                        <span id="home-full-name" class="fw-bold">Chuckie X Chaser</span>
+                    </div>
+
+                    <div class="col d-flex flex-column gap-1 p-3 border-bottom">
+                        <h1 class="fg-secondary fs-xs">EMAIL</h1>
+                        <span id="home-email" class="fw-bold">chuckie@example.com</span>
+                    </div>
+
+                    <div class="col d-flex flex-column gap-1 p-3 border-bottom">
+                        <h1 class="fg-secondary fs-xs">USERNAME</h1>
+                        <span id="home-username" class="fw-bold">Chuckie</span>
+                    </div>
+
+                    <div class="col d-flex flex-column gap-1 p-3 border-bottom">
+                        <h1 class="fg-secondary fs-xs">CONTACT NUMBER</h1>
+                        <span id="home-contact" class="fw-bold">123-456-7890</span>
+                    </div>
+
+                    <div class="col d-flex flex-column gap-1 p-3 border-bottom">
+                        <h1 class="fg-secondary fs-xs">NICKNAME</h1>
+                        <span id="home-nickname" class="fw-bold">Chuckie</span>
+                    </div>
+
+                    <div class="col d-flex flex-column gap-1 p-3 border-bottom">
+                        <h1 class="fg-secondary fs-xs">ADDRESS</h1>
+                        <span id="home-address" class="fw-bold">123 Main Street</span>
+                    </div>
+
+                    <div class="col d-flex flex-column gap-1 p-3 border-bottom">
+                        <h1 class="fg-secondary fs-xs">BIRTHDATE</h1>
+                        <span id="home-birth-date" class="fw-bold">December 6, 2002</span>
+                    </div>
+
+                    <div class="col d-flex flex-column gap-1 p-3 border-bottom">
+                        <h1 class="fg-secondary fs-xs">AGE</h1>
+                        <span id="home-age" class="fw-bold">23</span>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-column sm:flex-row gap-3 sm:gap-5 mt-4 sm:mt-5">
+                    <button id="edit-button" class="btn-solid theme-primary w-100 sm:w-50">Edit</button>
+
+                    <a id="logout-button" href="#/login/" class="btn-solid theme-danger w-100 sm:w-50 text-center text-decoration-none">Back to Login</a>
+                </div>
+
+                <article id="profile-edit-overlay" class="justify-content-center align-items-center" style="position: fixed; inset: 0; z-index: 1050; padding: 1rem; background-color: rgba(0, 0, 0, 0.55)" hidden>
+                    <section class="card gap-3 p-4 sm:p-5 shadow" role="dialog" aria-modal="true" aria-labelledby="profile-edit-title" style="background-color: #ffffff; width: min(100%, 40rem); max-height: 90vh; overflow-y: auto">
+                        <h1 id="profile-edit-title" class="fg-primary fs-xs fw-bold" style="letter-spacing: 0.1rem">EDIT ACCOUNT DETAILS</h1>
+
+                        <form id="profile-edit-form" action="#" method="post">
+                            <div class="mb-3">
+                                <label class="form-label" for="edit-full-name">Full Name <span class="fg-danger">*</span></label>
+                                <input id="edit-full-name" class="form-control" style="background-color: #f8fafc" name="fullName" type="text" minlength="2" maxlength="100" pattern="[A-Za-z][A-Za-z .'\-]*[A-Za-z.]" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="edit-nickname">Nickname <span class="fg-danger">*</span></label>
+                                <input id="edit-nickname" class="form-control" style="background-color: #f8fafc" name="nickname" type="text" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="edit-birth-date">Birth Date (MM-DD-YYYY) <span class="fg-danger">*</span></label>
+                                <input id="edit-birth-date" class="form-control" style="background-color: #f8fafc" name="birthDate" type="text" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="edit-contact-number">Contact Number <span class="fg-danger">*</span></label>
+                                <input id="edit-contact-number" class="form-control" style="background-color: #f8fafc" name="mobileNumber" type="tel" required />
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label" for="edit-address">Address <span class="fg-danger">*</span></label>
+                                <input id="edit-address" class="form-control" style="background-color: #f8fafc" name="address" type="text" required />
+                            </div>
+
+                            <div class="d-flex flex-column sm:flex-row gap-3">
+                                <button id="save-profile-button" class="btn-solid theme-primary w-100 sm:w-50" type="submit">Save Changes</button>
+                                <button id="cancel-profile-edit" class="btn-solid theme-danger w-100 sm:w-50" type="button">Cancel</button>
+                            </div>
+                        </form>
+                    </section>
+                </article>
+            </section>
+        </main>
+    </div>
+</script>
+
+<script type="text/template" id="forgot-password">
+    <div class="row justify-content-center">
+        <main class="col-12 lg:col-4">
+            <section class="card gap-3 p-4 sm:p-9 shadow w-100" style="background-color: #ffffff">
+                <h1 class="fg-primary fs-xs" style="letter-spacing: 0.1rem">ACCOUNT RECOVERY</h1>
+
+                <div>
+                    <h1 class="fs-xl">Forgot Password?</h1>
+                    <span>Enter your email to reset your password.</span>
+                </div>
+
+                <div class="border-top mt-3 mb-3"></div>
+
+                <form id="forgot-form" action="#" method="post">
+                    <div class="mb-3">
+                        <label class="form-label" for="forgot-email">Email</label>
+                        <input id="forgot-email" class="form-control" style="background-color: #f8fafc" name="forgot-email" type="text" placeholder="Enter your email" required />
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="form-label" for="forgot-new-password">New Password</label>
+                        <input id="forgot-new-password" class="form-control" style="background-color: #f8fafc" name="forgot-new-password" type="text" placeholder="Enter your new password" required />
+                    </div>
+
+                    <button id="forgot-button" class="btn-solid theme-primary w-100 mb-3" type="submit">Reset Password</button>
+
+                    <span class="d-block form-text text-center">Remember your password? <a class="text-decoration-none" href="#/login/">Click here</a> to log in.</span>
+                </form>
+            </section>
+        </main>
+    </div>
+</script>
+
+<script type="text/template" id="404">
+    <div class="row">
+        <h1>Page not found!</h1>
+    </div>
+</script>
