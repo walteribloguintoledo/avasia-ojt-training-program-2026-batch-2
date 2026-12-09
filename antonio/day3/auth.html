@@ -1,40 +1,48 @@
-<script id="navigation-template" type="text/template">
-    <nav class="navbar navbar-expand bg-white border-bottom shadow-sm">
+<script type="text/template" id="navigation">
+    <nav class="navbar navbar-expand bg-white border-bottom shadow-sm mb-4">
         <div class="container">
-            <a class="navbar-brand fw-bold text-primary" href="#home" data-route="home">Avasia</a>
+            <a class="navbar-brand fw-bold text-primary" href="#/login/">Avasia</a>
             <div class="navbar-nav ms-auto flex-row gap-3">
-                <a class="nav-link" href="#home" data-route="home">Home</a>
-                <a class="nav-link" href="#login" data-route="login">Login</a>
-                <a class="nav-link" href="#signup" data-route="signup">Sign up</a>
+                <a class="nav-link" href="#/login/">Login</a>
+                <a class="nav-link" href="#/signup/">Sign up</a>
             </div>
         </div>
     </nav>
 </script>
 
-<script id="home-template" type="text/template">
+<script type="text/template" id="login">
     {{{navigation}}}
     <main class="container py-5">
         <header class="mb-4">
             <p class="text-primary fw-bold text-uppercase small mb-2">Account portal</p>
-            <h1 class="display-5 fw-bold">Home Page</h1>
+            <h1 class="display-5 fw-bold">Login</h1>
         </header>
-        {{#message}}
-        <div class="alert alert-success" role="status">{{message}}</div>
-        {{/message}}
-        <section class="card shadow-sm border-0 rounded-4" aria-labelledby="welcome-heading">
+        <section class="card shadow-sm border-0 rounded-4" aria-labelledby="login-heading">
             <div class="card-body p-4 p-lg-5">
-                <h2 id="welcome-heading" class="h3">Welcome to the Home Page</h2>
-                <p class="text-secondary">Create an account or log in to continue.</p>
-                <div class="d-flex flex-wrap gap-2 mt-4">
-                    <a class="btn btn-primary px-4" href="#login" data-route="login">Login</a>
-                    <a class="btn btn-outline-primary px-4" href="#signup" data-route="signup">Sign up</a>
-                </div>
+                <h2 id="login-heading" class="h3 mb-4">Welcome back</h2>
+                <div id="login-feedback"></div>
+                <form id="login-form" novalidate>
+                    <div class="mb-3">
+                        <label for="login-username" class="form-label">Username</label>
+                        <input class="form-control" type="text" id="login-username" autocomplete="username">
+                    </div>
+                    <div class="mb-3">
+                        <label for="login-email" class="form-label">Email</label>
+                        <input class="form-control" type="email" id="login-email" autocomplete="email">
+                    </div>
+                    <div class="mb-4">
+                        <label for="login-password" class="form-label">Password</label>
+                        <input class="form-control" type="password" id="login-password" autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary px-4">Login</button>
+                </form>
+                <p class="text-secondary mt-4 mb-0">Don't have an account? <a href="#/signup/" class="link-primary">Sign up</a></p>
             </div>
         </section>
     </main>
 </script>
 
-<script id="signup-template" type="text/template">
+<script type="text/template" id="signup">
     {{{navigation}}}
     <main class="container py-5">
         <header class="mb-4">
@@ -45,6 +53,7 @@
         <section class="card shadow-sm border-0 rounded-4 mb-4" aria-labelledby="signup-heading">
             <div class="card-body p-4 p-lg-5">
                 <h2 id="signup-heading" class="h3 mb-4">Create an account</h2>
+                {{{signupFeedback}}}
                 <div id="signup-feedback"></div>
                 <form id="signup-form" novalidate>
                     <div class="row g-3">
@@ -62,7 +71,7 @@
                         </div>
                         <div class="col-md-6">
                             <label for="birthday" class="form-label">Birthday</label>
-                            <input class="form-control" type="text" id="birthday" name="birthday" autocomplete="bday" placeholder="YYYY-MM-DD">
+                            <input class="form-control" type="text" id="birthday" name="birthday" placeholder="YYYY-MM-DD">
                         </div>
                         <div class="col-md-6">
                             <label for="contact" class="form-label">Contact number</label>
@@ -101,7 +110,7 @@
                     </div>
                     <div class="col-md-5">
                         <label for="search-password" class="form-label">Password</label>
-                        <input class="form-control" type="text" id="search-password" autocomplete="current-password" placeholder="Password">
+                        <input class="form-control" type="password" id="search-password" autocomplete="current-password" placeholder="Password">
                     </div>
                     <div class="col-md-2 d-grid">
                         <button class="btn btn-secondary" type="button" id="search-button">Search</button>
@@ -113,53 +122,45 @@
 
         <section class="card shadow-sm border-0 rounded-4" aria-labelledby="data-heading">
             <div class="card-body p-4 p-lg-5">
-                <div class="mb-4">
-                    <h2 id="data-heading" class="h3">Saved data</h2>
-                </div>
+                <h2 id="data-heading" class="h3 mb-4">Saved data</h2>
                 <div id="saved-data-content">{{{dataView}}}</div>
             </div>
         </section>
     </main>
 </script>
 
-<script id="login-template" type="text/template">
-    {{{navigation}}}
+<script type="text/template" id="home">
     <main class="container py-5">
-        <header class="mb-4">
-            <p class="text-primary fw-bold text-uppercase small mb-2">Account portal</p>
-            <h1 class="display-5 fw-bold">Login</h1>
-        </header>
-        <section class="card shadow-sm border-0 rounded-4" aria-labelledby="login-heading">
+        <section class="card shadow-sm border-0 rounded-4" aria-labelledby="welcome-heading">
             <div class="card-body p-4 p-lg-5">
-                <h2 id="login-heading" class="h3 mb-4">Welcome back</h2>
-                <div id="login-feedback"></div>
-                <form id="login-form" novalidate>
-                    <div class="mb-3">
-                        <label for="login-username" class="form-label">Username</label>
-                        <input class="form-control" type="text" id="login-username" name="username" autocomplete="username">
-                    </div>
-                    <div class="mb-3">
-                        <label for="login-email" class="form-label">Email</label>
-                        <input class="form-control" type="text" id="login-email" name="email" autocomplete="email">
-                    </div>
-                    <div class="mb-4">
-                        <label for="login-password" class="form-label">Password</label>
-                        <input class="form-control" type="text" id="login-password" name="password" autocomplete="current-password">
-                    </div>
-                    <button type="submit" class="btn btn-primary px-4">Login</button>
-                </form>
-                <p class="text-secondary mt-4 mb-0">Don't have an account? <a href="#signup" class="link-primary" data-route="signup">Sign up</a></p>
+                <p class="text-primary fw-bold text-uppercase small mb-2">Account portal</p>
+                <h1 id="welcome-heading" class="display-5 fw-bold">Welcome to the Home Page</h1>
+                <p class="text-secondary">You are signed in to your account.</p>
+                <button class="btn btn-outline-secondary px-4 mt-3" type="button" id="logout-button">Logout</button>
             </div>
         </section>
     </main>
 </script>
 
-<script id="feedback-template" type="text/template">
-    {{#success}}<div class="alert alert-success mb-0" role="status">{{message}}</div>{{/success}}
-    {{#error}}<div class="alert alert-danger mb-0" role="alert">{{message}}</div>{{/error}}
+<script type="text/template" id="logout">
+    {{{navigation}}}
+    <main class="container py-5">
+        <section class="card shadow-sm border-0 rounded-4">
+            <div class="card-body p-4 p-lg-5">
+                <h1 class="h2">You are logged out</h1>
+                <p class="text-secondary">You have signed out of your account.</p>
+                <a class="btn btn-primary" href="#/login/">Log in again</a>
+            </div>
+        </section>
+    </main>
 </script>
 
-<script id="data-template" type="text/template">
+<script type="text/template" id="feedback">
+    {{#success}}<div class="alert alert-success mb-3" role="status">{{message}}</div>{{/success}}
+    {{#error}}<div class="alert alert-danger mb-3" role="alert">{{message}}</div>{{/error}}
+</script>
+
+<script type="text/template" id="data">
     <p class="text-secondary mb-3">{{caption}}</p>
     <div class="row g-3">
         <section class="col-lg-6" aria-labelledby="array-heading">
@@ -175,4 +176,13 @@
             </div>
         </section>
     </div>
+</script>
+
+<script type="text/template" id="404">
+    <main class="container py-5">
+        <div class="alert alert-warning" role="alert">
+            <h1 class="h3">Page not found</h1>
+            <a href="#/login/">Return to login</a>
+        </div>
+    </main>
 </script>
