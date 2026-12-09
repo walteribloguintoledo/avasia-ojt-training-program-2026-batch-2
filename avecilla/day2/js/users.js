@@ -38,6 +38,14 @@ function displayUserData(data) {
     });
 }
 
+function getAllUserData() {
+    console.log('=== USER VALUES ===');
+
+    users.forEach((user, index) => {
+        console.log(`User ${index + 1}:`, user);
+    });
+}
+
 function getUserData(username) {
     let user = null;
 
