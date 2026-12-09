@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">rhoanne</string>
+    <string name="title_activity_main">rhoanne</string>
+    <string name="package_name">com.rhoanne.app</string>
+    <string name="custom_url_scheme">com.rhoanne.app</string>
+</resources>

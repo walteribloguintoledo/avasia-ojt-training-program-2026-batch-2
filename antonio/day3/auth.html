@@ -32,7 +32,7 @@
                     </div>
                     <div class="mb-4">
                         <label for="login-password" class="form-label">Password</label>
-                        <input class="form-control" type="password" id="login-password" autocomplete="current-password">
+                        <input class="form-control" type="text" id="login-password" autocomplete="current-password">
                     </div>
                     <button type="submit" class="btn btn-primary px-4">Login</button>
                 </form>
@@ -97,35 +97,6 @@
             </div>
         </section>
 
-        <section class="card shadow-sm border-0 rounded-4 mb-4" aria-labelledby="search-heading">
-            <div class="card-body p-4 p-lg-5">
-                <div class="mb-4">
-                    <h2 id="search-heading" class="h3">Find a user</h2>
-                    <p class="text-secondary mb-0">Enter the username and password used during signup.</p>
-                </div>
-                <div class="row g-3 align-items-end">
-                    <div class="col-md-5">
-                        <label for="search-username" class="form-label">Username</label>
-                        <input class="form-control" type="text" id="search-username" autocomplete="username" placeholder="Username">
-                    </div>
-                    <div class="col-md-5">
-                        <label for="search-password" class="form-label">Password</label>
-                        <input class="form-control" type="password" id="search-password" autocomplete="current-password" placeholder="Password">
-                    </div>
-                    <div class="col-md-2 d-grid">
-                        <button class="btn btn-secondary" type="button" id="search-button">Search</button>
-                    </div>
-                </div>
-                <div id="search-feedback" class="mt-3"></div>
-            </div>
-        </section>
-
-        <section class="card shadow-sm border-0 rounded-4" aria-labelledby="data-heading">
-            <div class="card-body p-4 p-lg-5">
-                <h2 id="data-heading" class="h3 mb-4">Saved data</h2>
-                <div id="saved-data-content">{{{dataView}}}</div>
-            </div>
-        </section>
     </main>
 </script>
 
@@ -158,24 +129,6 @@
 <script type="text/template" id="feedback">
     {{#success}}<div class="alert alert-success mb-3" role="status">{{message}}</div>{{/success}}
     {{#error}}<div class="alert alert-danger mb-3" role="alert">{{message}}</div>{{/error}}
-</script>
-
-<script type="text/template" id="data">
-    <p class="text-secondary mb-3">{{caption}}</p>
-    <div class="row g-3">
-        <section class="col-lg-6" aria-labelledby="array-heading">
-            <div class="border rounded-3 overflow-hidden h-100">
-                <h3 id="array-heading" class="h6 bg-body-tertiary border-bottom p-3 mb-0">Array</h3>
-                <pre class="p-3 mb-0 text-secondary overflow-auto">{{arrayJson}}</pre>
-            </div>
-        </section>
-        <section class="col-lg-6" aria-labelledby="object-heading">
-            <div class="border rounded-3 overflow-hidden h-100">
-                <h3 id="object-heading" class="h6 bg-body-tertiary border-bottom p-3 mb-0">Object</h3>
-                <pre class="p-3 mb-0 text-secondary overflow-auto">{{objectJson}}</pre>
-            </div>
-        </section>
-    </div>
 </script>
 
 <script type="text/template" id="404">

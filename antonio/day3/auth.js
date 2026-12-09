@@ -1,14 +1,11 @@
 $(document).ready(function () {
     var App = {
         canvas: $("#canvas"),
-        arrayStorageKey: "day3_savedInputs",
         objectStorageKey: "day3_objInputs",
-        savedInputs: [],
         objInputs: {},
         currentUser: null,
 
         initialize: function () {
-            App.savedInputs = App.loadArrayFromStorage();
             App.objInputs = App.loadObjectFromStorage();
             App.bindEvents();
 
@@ -24,7 +21,6 @@ $(document).ready(function () {
         bindEvents: function () {
             App.canvas.on("submit", "#signup-form", App.handleSignup);
             App.canvas.on("submit", "#login-form", App.handleLogin);
-            App.canvas.on("click", "#search-button", App.handleSearch);
             App.canvas.on("click", "#logout-button", App.handleLogout);
         },
 
@@ -41,15 +37,6 @@ $(document).ready(function () {
             Path.rescue(function () { App.navigate("#/404/"); });
         },
 
-        loadArrayFromStorage: function () {
-            try {
-                var records = JSON.parse(localStorage.getItem(App.arrayStorageKey) || "[]");
-                return Array.isArray(records) ? records : [];
-            } catch (error) {
-                return [];
-            }
-        },
-
         loadObjectFromStorage: function () {
             try {
                 var records = JSON.parse(localStorage.getItem(App.objectStorageKey) || "{}");
@@ -61,7 +48,6 @@ $(document).ready(function () {
 
         saveToStorage: function () {
             try {
-                localStorage.setItem(App.arrayStorageKey, JSON.stringify(App.savedInputs));
                 localStorage.setItem(App.objectStorageKey, JSON.stringify(App.objInputs));
                 return true;
             } catch (error) {
@@ -79,11 +65,6 @@ $(document).ready(function () {
             viewData.navigation = $.Mustache.render("navigation");
 
             if (page === "signup") {
-                viewData.dataView = App.renderDataView(
-                    App.savedInputs,
-                    App.objInputs,
-                    "Signups are shown here. Search to filter both views to one user."
-                );
                 $("title").text("Sign Up | Avasia Account Portal");
             } else if (page === "home") {
                 $("title").text("Home | Avasia Account Portal");
@@ -103,23 +84,6 @@ $(document).ready(function () {
                 message: message,
                 success: type === "success",
                 error: type === "error"
-            });
-        },
-
-        renderDataView: function (arrayRecords, objectRecords, caption) {
-            var objectForDisplay = {};
-            var objectCount = 0;
-            $.each(objectRecords, function (key, user) {
-                objectForDisplay[key] = user;
-                objectCount++;
-            });
-
-            return $.Mustache.render("data", {
-                caption: caption,
-                arrayJson: arrayRecords.length
-                    ? "Number of records: " + arrayRecords.length + "\n" + JSON.stringify(arrayRecords, null, 2)
-                    : "No matching signup data.",
-                objectJson: objectCount ? JSON.stringify(objectForDisplay, null, 2) : "No matching signup data."
             });
         },
 
@@ -177,13 +141,8 @@ $(document).ready(function () {
             return usernameTaken ? "That username is already taken. Please choose a unique username." : "";
         },
 
-        toArrayRecord: function (user) {
-            return [user.fullname, user.nickname, user.address, user.birthday, user.contact, user.username, user.email, user.password];
-        },
-
         handleSignup: function (event) {
             event.preventDefault();
-            App.savedInputs = App.loadArrayFromStorage();
             App.objInputs = App.loadObjectFromStorage();
 
             var $form = $(this);
@@ -195,10 +154,8 @@ $(document).ready(function () {
             }
 
             var submissionKey = "submission" + (Object.keys(App.objInputs).length + 1);
-            App.savedInputs.push(App.toArrayRecord(user));
             App.objInputs[submissionKey] = user;
             if (!App.saveToStorage()) {
-                App.savedInputs.pop();
                 delete App.objInputs[submissionKey];
                 App.canvas.find("#signup-feedback").html(App.renderFeedback("Could not save the account in browser storage. Check browser storage settings and try again.", "error"));
                 return;
@@ -207,48 +164,6 @@ $(document).ready(function () {
             App.renderPage("signup", {
                 signupFeedback: App.renderFeedback("Account created successfully.", "success")
             });
-        },
-
-        handleSearch: function () {
-            var username = (App.canvas.find("#search-username").val() || "").trim();
-            var password = App.canvas.find("#search-password").val() || "";
-            var $feedback = App.canvas.find("#search-feedback");
-            var $savedData = App.canvas.find("#saved-data-content");
-
-            if (!username || !password) {
-                $feedback.html(App.renderFeedback("Enter both a username and password to search.", "error"));
-                $savedData.html(App.renderDataView([], {}, "Enter credentials to search for one user."));
-                return;
-            }
-
-            var normalizedUsername = username.toLowerCase();
-            var arrayMatch = null;
-            $.each(App.savedInputs, function (_, record) {
-                if (record[5].toLowerCase() === normalizedUsername && record[7] === password) {
-                    arrayMatch = record;
-                    return false;
-                }
-            });
-
-            var matchedKey = null;
-            var matchedUser = null;
-            $.each(App.objInputs, function (key, user) {
-                if (user.username.toLowerCase() === normalizedUsername && user.password === password) {
-                    matchedKey = key;
-                    matchedUser = user;
-                    return false;
-                }
-            });
-
-            if (arrayMatch && matchedUser) {
-                var matchedObjects = {};
-                matchedObjects[matchedKey] = matchedUser;
-                $feedback.html(App.renderFeedback("User found: " + matchedUser.username, "success"));
-                $savedData.html(App.renderDataView([arrayMatch], matchedObjects, "Showing only the signup for " + matchedUser.username + "."));
-            } else {
-                $feedback.html(App.renderFeedback("No user found with that username and password.", "error"));
-                $savedData.html(App.renderDataView([], {}, "No matching user. The data views show no records."));
-            }
         },
 
         handleLogin: function (event) {
