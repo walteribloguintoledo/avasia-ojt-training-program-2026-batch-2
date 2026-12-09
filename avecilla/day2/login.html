@@ -13,7 +13,7 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous" />
 
         <style>
-            html {
+            body {
                 font-family: 'Inter', sans-serif;
             }
 
@@ -28,39 +28,43 @@
             }
         </style>
     </head>
-    <body class="d-flex justify-content-center align-items-center min-dvh-100" style="background-color: #f8fafc">
-        <main>
-            <section class="card gap-3 p-9 shadow" style="background-color: #ffffff; min-width: 28rem">
-                <h1 class="fg-primary fs-xs" style="letter-spacing: 0.1rem">ACCOUNT LOGIN</h1>
+    <body class="d-flex justify-content-center align-items-center min-dvh-100 py-4" style="background-color: #f8fafc">
+        <div class="w-100">
+            <div class="row justify-content-center">
+                <main class="col-12 lg:col-4">
+                    <section class="card gap-3 p-4 sm:p-9 shadow w-100" style="background-color: #ffffff">
+                        <h1 class="fg-primary fs-xs" style="letter-spacing: 0.1rem">ACCOUNT LOGIN</h1>
 
-                <div>
-                    <h1 class="fs-xl">Welcome back!</h1>
-                    <span>Log in to continue.</span>
-                </div>
+                        <div>
+                            <h1 class="fs-xl">Welcome back!</h1>
+                            <span>Log in to continue.</span>
+                        </div>
 
-                <div class="border-top mt-3 mb-3"></div>
+                        <div class="border-top mt-3 mb-3"></div>
 
-                <form action="./home.html" method="post">
-                    <div class="mb-3">
-                        <label class="form-label" for="login-username">Username</label>
-                        <input id="login-username" class="form-control" style="background-color: #f8fafc" name="login-username" type="text" placeholder="Enter your username" required />
-                    </div>
+                        <form action="./home.html" method="post">
+                            <div class="mb-3">
+                                <label class="form-label" for="login-username">Username</label>
+                                <input id="login-username" class="form-control" style="background-color: #f8fafc" name="login-username" type="text" placeholder="Enter your username" required />
+                            </div>
 
-                    <div class="mb-3">
-                        <label class="form-label" for="login-password">Password</label>
-                        <input id="login-password" class="form-control" style="background-color: #f8fafc" name="login-password" type="text" placeholder="Enter your password" required />
-                    </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="login-password">Password</label>
+                                <input id="login-password" class="form-control" style="background-color: #f8fafc" name="login-password" type="text" placeholder="Enter your password" required />
+                            </div>
 
-                    <span class="d-block form-text mb-5 text-end">Forgot your password? <a class="text-decoration-none" href="./forgot.html">Click here</a> to reset it.</span>
+                            <span class="d-block form-text mb-5 text-end">Forgot your password? <a class="text-decoration-none" href="./forgot.html">Click here</a> to reset it.</span>
 
-                    <button id="login-button" class="btn-solid theme-primary w-100 mb-3" type="submit">Login</button>
+                            <button id="login-button" class="btn-solid theme-primary w-100 mb-3" type="submit">Login</button>
 
-                    <span class="d-block form-text text-center">Don't have an account? <a class="text-decoration-none" href="./register.html">Click here</a> to register.</span>
+                            <span class="d-block form-text text-center">Don't have an account? <a class="text-decoration-none" href="./register.html">Click here</a> to register.</span>
 
-                    <span class="d-block form-text mt-3 text-center">Bypass login? <a class="text-decoration-none" href="./home.html">Click here</a> to log in.</span>
-                </form>
-            </section>
-        </main>
+                            <span class="d-block form-text mt-3 text-center">Bypass login? <a class="text-decoration-none" href="./home.html">Click here</a> to log in.</span>
+                        </form>
+                    </section>
+                </main>
+            </div>
+        </div>
 
         <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     </body>

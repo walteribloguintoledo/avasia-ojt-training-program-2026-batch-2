@@ -13,7 +13,7 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous" />
 
         <style>
-            html {
+            body {
                 font-family: 'Inter', sans-serif;
             }
 
@@ -33,9 +33,10 @@
         <script src="./js/users.js"></script>
         <script src="./js/utils.js" defer></script>
     </head>
-    <body class="d-flex justify-content-center align-items-center min-dvh-100" style="background-color: #f8fafc">
-        <main class="d-flex flex-wrap justify-content-center gap-5">
-            <section class="card gap-3 p-9 shadow" style="background-color: #ffffff; min-width: 40rem">
+    <body class="d-flex justify-content-center align-items-start xl:align-items-center min-dvh-100 py-4" style="background-color: #f8fafc">
+        <div class="w-100">
+            <main class="row justify-content-center g-4 mx-0 px-4">
+                <section class="card col-12 xl:col-6 gap-3 p-4 sm:p-9 shadow" style="background-color: #ffffff">
                 <h1 class="fg-primary fs-xs fw-bold" style="letter-spacing: 0.1rem">ACCOUNT DETAILS</h1>
 
                 <div>
@@ -45,53 +46,53 @@
 
                 <div class="border-top mt-3 mb-3"></div>
 
-                <div class="d-grid grid-cols-2 row-gap-4 column-gap-8">
-                    <div class="d-flex flex-column gap-1 p-3 border-bottom">
+                <div class="row row-cols-1 sm:row-cols-2 g-3">
+                    <div class="col d-flex flex-column gap-1 p-3 border-bottom">
                         <h1 class="fg-secondary fs-xs">FULL NAME</h1>
                         <span class="fw-bold">Chuckie X Chaser</span>
                     </div>
 
-                    <div class="d-flex flex-column gap-1 p-3 border-bottom">
+                    <div class="col d-flex flex-column gap-1 p-3 border-bottom">
                         <h1 class="fg-secondary fs-xs">EMAIL</h1>
                         <span class="fw-bold">chuckie@example.com</span>
                     </div>
 
-                    <div class="d-flex flex-column gap-1 p-3 border-bottom">
+                    <div class="col d-flex flex-column gap-1 p-3 border-bottom">
                         <h1 class="fg-secondary fs-xs">USERNAME</h1>
                         <span class="fw-bold">Chuckie</span>
                     </div>
 
-                    <div class="d-flex flex-column gap-1 p-3 border-bottom">
+                    <div class="col d-flex flex-column gap-1 p-3 border-bottom">
                         <h1 class="fg-secondary fs-xs">CONTACT NUMBER</h1>
                         <span class="fw-bold">123-456-7890</span>
                     </div>
 
-                    <div class="d-flex flex-column gap-1 p-3 border-bottom">
+                    <div class="col d-flex flex-column gap-1 p-3 border-bottom">
                         <h1 class="fg-secondary fs-xs">NICKNAME</h1>
                         <span class="fw-bold">Chuckie</span>
                     </div>
 
-                    <div class="d-flex flex-column gap-1 p-3 border-bottom">
+                    <div class="col d-flex flex-column gap-1 p-3 border-bottom">
                         <h1 class="fg-secondary fs-xs">ADDRESS</h1>
                         <span class="fw-bold">123 Main Street</span>
                     </div>
 
-                    <div class="d-flex flex-column gap-1 p-3 border-bottom">
+                    <div class="col d-flex flex-column gap-1 p-3 border-bottom">
                         <h1 class="fg-secondary fs-xs">BIRTHDATE</h1>
                         <span class="fw-bold">December 6, 2002</span>
                     </div>
 
-                    <div class="d-flex flex-column gap-1 p-3 border-bottom">
+                    <div class="col d-flex flex-column gap-1 p-3 border-bottom">
                         <h1 class="fg-secondary fs-xs">AGE</h1>
                         <span class="fw-bold">23</span>
                     </div>
                 </div>
 
                 <a href="./login.html" class="btn-solid theme-primary w-100 mt-5 text-center text-decoration-none">Back to Login</a>
-            </section>
+                </section>
 
-            <!-- === ACCOUNT SEARCH -->
-            <section class="card gap-3 p-9 shadow" style="background-color: #ffffff; height: 548.9px; min-width: 40rem">
+                <!-- === ACCOUNT SEARCH -->
+                <section class="card col-12 xl:col-6 gap-3 p-4 sm:p-9 shadow" style="background-color: #ffffff; height: 548.9px">
                 <h1 class="fg-primary fs-xs fw-bold" style="letter-spacing: 0.1rem">ACCOUNT SEARCH</h1>
 
                 <div>
@@ -104,9 +105,9 @@
                 <form action="#" method="post">
                     <label class="form-label" for="search-username">Username</label>
 
-                    <div class="d-flex align-items-center gap-2">
-                        <input id="search-username" class="form-control flex-grow-1" style="background-color: #f8fafc; min-width: 0" name="search-username" type="text" placeholder="Enter username" required />
-                        <button id="search-button" class="btn-solid theme-primary flex-shrink-0" type="submit">Search User</button>
+                    <div class="d-flex flex-column sm:flex-row align-items-stretch sm:align-items-center gap-2">
+                        <input id="search-username" class="form-control flex-grow-1 w-auto" style="background-color: #f8fafc; min-width: 0" name="search-username" type="text" placeholder="Enter username" required />
+                        <button id="search-button" class="btn-solid theme-primary flex-shrink-0 w-auto" type="submit">Search User</button>
                     </div>
                 </form>
 
@@ -158,8 +159,9 @@
                         <span id="search-password-value" class="fs-sm fw-bold">EMPTY</span>
                     </div>
                 </article>
-            </section>
-        </main>
+                </section>
+            </main>
+        </div>
 
         <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     </body>
