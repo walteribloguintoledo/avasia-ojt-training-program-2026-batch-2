@@ -163,9 +163,8 @@
 
 <script type="text/template" id="logout">
     <div class="row">
-        <main class="d-flex gap-5">
-            <!-- === ACCOUNT DETAILS -->
-            <section class="card gap-3 p-9 shadow" style="background-color: #ffffff; min-width: 40rem; max-height: fit-content">
+        <main class="d-flex flex-wrap justify-content-center gap-5">
+            <section class="card gap-3 p-9 shadow" style="background-color: #ffffff; min-width: 40rem; max-height">
                 <h1 class="fg-primary fs-xs fw-bold" style="letter-spacing: 0.1rem">ACCOUNT DETAILS</h1>
 
                 <div>
@@ -218,76 +217,6 @@
                 </div>
 
                 <a id="logout-button" href="#/login/" class="btn-solid theme-primary w-100 mt-5 text-center text-decoration-none">Back to Login</a>
-            </section>
-
-            <!-- === ACCOUNT SEARCH -->
-            <section class="card gap-3 p-9 shadow" style="background-color: #ffffff; height: 548.9px">
-                <h1 class="fg-primary fs-xs fw-bold" style="letter-spacing: 0.1rem">ACCOUNT SEARCH</h1>
-
-                <div>
-                    <h1 class="fs-xl">Search for user</h1>
-                    <span>Enter a username to look up an account.</span>
-                </div>
-
-                <div class="border-top mt-3 mb-3"></div>
-
-                <form id="search-form" action="#" method="post">
-                    <label class="form-label" for="search-username">Username</label>
-
-                    <div class="d-flex align-items-center gap-2">
-                        <input id="search-username" class="form-control flex-grow-1" style="background-color: #f8fafc; min-width: 0" name="search-username" type="text" placeholder="Enter username" required />
-                        <button id="search-button" class="btn-solid theme-primary flex-shrink-0" type="submit">Search User</button>
-                    </div>
-                </form>
-
-                <div class="border-top mt-3 mb-3"></div>
-
-                <article id="log-container" class="overflow-y-auto d-flex flex-column gap-3 p-5 border rounded mb-5" style="background-color: #f8fafc">
-                    <div class="d-flex flex-column mb-3">
-                        <h1 class="fg-secondary fs-xs fw-bold">FULL NAME</h1>
-                        <span id="search-full-name-value" class="fs-sm fw-bold">EMPTY</span>
-                    </div>
-
-                    <div class="d-flex flex-column mb-3">
-                        <h1 class="fg-secondary fs-xs fw-bold">NICKNAME</h1>
-                        <span id="search-nickname-value" class="fs-sm fw-bold">EMPTY</span>
-                    </div>
-
-                    <div class="d-flex flex-column mb-3">
-                        <h1 class="fg-secondary fs-xs fw-bold">CONTACT NUMBER</h1>
-                        <span id="search-contact-number-value" class="fs-sm fw-bold">EMPTY</span>
-                    </div>
-
-                    <div class="d-flex flex-column mb-3">
-                        <h1 class="fg-secondary fs-xs fw-bold">ADDRESS</h1>
-                        <span id="search-address-value" class="fs-sm fw-bold">EMPTY</span>
-                    </div>
-
-                    <div class="d-flex flex-column mb-3">
-                        <h1 class="fg-secondary fs-xs fw-bold">BIRTH DATE</h1>
-                        <span id="search-birth-date-value" class="fs-sm fw-bold">EMPTY</span>
-                    </div>
-
-                    <div class="d-flex flex-column mb-3">
-                        <h1 class="fg-secondary fs-xs fw-bold">AGE</h1>
-                        <span id="search-age-value" class="fs-sm fw-bold">EMPTY</span>
-                    </div>
-
-                    <div class="d-flex flex-column mb-3">
-                        <h1 class="fg-secondary fs-xs fw-bold">USERNAME</h1>
-                        <span id="search-username-value" class="fs-sm fw-bold">EMPTY</span>
-                    </div>
-
-                    <div class="d-flex flex-column mb-3">
-                        <h1 class="fg-secondary fs-xs fw-bold">EMAIL</h1>
-                        <span id="search-email-value" class="fs-sm fw-bold">EMPTY</span>
-                    </div>
-
-                    <div class="d-flex flex-column mb-3">
-                        <h1 class="fg-secondary fs-xs fw-bold">PASSWORD</h1>
-                        <span id="search-password-value" class="fs-sm fw-bold">EMPTY</span>
-                    </div>
-                </article>
             </section>
         </main>
     </div>
