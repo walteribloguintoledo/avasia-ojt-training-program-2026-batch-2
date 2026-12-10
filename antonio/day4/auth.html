@@ -1,0 +1,202 @@
+<script type="text/template" id="navigation">
+    <nav class="navbar navbar-expand bg-white border-bottom shadow-sm mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#/login/">Avasia</a>
+            <div class="navbar-nav ms-auto flex-row gap-3">
+                <a class="nav-link" href="#/login/">Login</a>
+                <a class="nav-link" href="#/signup/">Sign up</a>
+            </div>
+        </div>
+    </nav>
+</script>
+
+<script type="text/template" id="login">
+    {{{navigation}}}
+    <main class="container py-5">
+        <header class="mb-4">
+            <p class="text-primary fw-bold text-uppercase small mb-2">Account portal</p>
+            <h1 class="display-5 fw-bold">Login</h1>
+        </header>
+        <section class="card shadow-sm border-0 rounded-4" aria-labelledby="login-heading">
+            <div class="card-body p-4 p-lg-5">
+                <h2 id="login-heading" class="h3 mb-4">Welcome back</h2>
+                <div id="login-feedback"></div>
+                <form id="login-form" novalidate>
+                    <div class="mb-3">
+                        <label for="login-username" class="form-label">Username</label>
+                        <input class="form-control" type="text" id="login-username" autocomplete="username">
+                    </div>
+                    <div class="mb-3">
+                        <label for="login-email" class="form-label">Email</label>
+                        <input class="form-control" type="email" id="login-email" autocomplete="email">
+                    </div>
+                    <div class="mb-4">
+                        <label for="login-password" class="form-label">Password</label>
+                        <input class="form-control" type="text" id="login-password" autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary px-4">Login</button>
+                </form>
+                <p class="text-secondary mt-4 mb-0">Don't have an account? <a href="#/signup/" class="link-primary">Sign up</a></p>
+            </div>
+        </section>
+    </main>
+</script>
+
+<script type="text/template" id="signup">
+    {{{navigation}}}
+    <main class="container py-5">
+        <header class="mb-4">
+            <p class="text-primary fw-bold text-uppercase small mb-2">Account registration</p>
+            <h1 class="display-5 fw-bold">Sign Up</h1>
+        </header>
+
+        <section class="card shadow-sm border-0 rounded-4 mb-4" aria-labelledby="signup-heading">
+            <div class="card-body p-4 p-lg-5">
+                <h2 id="signup-heading" class="h3 mb-4">Create an account</h2>
+                {{{signupFeedback}}}
+                <div id="signup-feedback"></div>
+                <form id="signup-form" novalidate>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="set-full-name" class="form-label">Full name</label>
+                            <input class="form-control" type="text" id="full-name" name="fullname" autocomplete="name" placeholder="e.g. Alex Rivera">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="set-nickname" class="form-label">Nickname</label>
+                            <input class="form-control" type="text" id="nickname" name="nickname" placeholder="What should we call you?">
+                        </div>
+                        <div class="col-12">
+                            <label for="set-address" class="form-label">Address</label>
+                            <input class="form-control" type="text" id="address" name="address" autocomplete="street-address" placeholder="Your complete address">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="set-birthday" class="form-label">Birthday</label>
+                            <input class="form-control" type="text" id="birthday" name="birthday" placeholder="YYYY-MM-DD">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="set-contact" class="form-label">Contact number</label>
+                            <input class="form-control" type="text" id="contact" name="contact" inputmode="numeric" autocomplete="tel" placeholder="11 digits">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="set-username" class="form-label">Username</label>
+                            <input class="form-control" type="text" id="username" name="username" autocomplete="username" placeholder="Choose a unique username">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="set-email" class="form-label">Email</label>
+                            <input class="form-control" type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="password" class="form-label">Password</label>
+                            <input class="form-control" type="text" id="password" name="password" autocomplete="new-password" placeholder="At least 8 characters">
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button class="btn btn-primary px-4" type="submit">Create account</button>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-secondary mt-4 mb-0">Already have an account? <a href="#/login/" class="link-primary">Login</a></p>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+</script>
+
+<script type="text/template" id="home">
+    <main class="container py-5">
+        <section class="card shadow-sm border-0 rounded-4" aria-labelledby="welcome-heading">
+            <div class="card-body p-4 p-lg-5">
+                <p class="text-primary fw-bold text-uppercase small mb-2">Account portal</p>
+                <h1 id="welcome-heading" class="display-5 fw-bold">Welcome to the Home Page</h1>
+                <p class="text-secondary">You are signed in to your account.</p>
+                <div id="profile-feedback">{{{profileFeedback}}}</div>
+                <button class="btn btn-outline-primary mb-3" type="button" id="edit-profile-button">Edit Information</button>
+                <form id="profile-form" novalidate>
+                    <div class="row g-3" aria-label="Your account information">
+                        <div class="col-md-6">
+                            <label for="set-full-name" class="form-label">Full name</label>
+                            <input class="form-control" type="text" id="set-full-name" name="fullname" value="{{fullName}}" autocomplete="name" readonly >
+                        </div>
+                        <div class="col-md-6">
+                            <label for="set-nickname" class="form-label">Nickname</label>
+                            <input class="form-control" type="text" id="set-nickname" name="nickname" value="{{nickname}}" readonly>
+                        </div>
+                        <div class="col-12">
+                            <label for="set-address" class="form-label">Address</label>
+                            <input class="form-control" type="text" id="set-address" name="address" value="{{address}}" autocomplete="street-address" readonly >
+                        </div>
+                        <div class="col-md-6">
+                            <label for="set-birthday" class="form-label">Birthday</label>
+                            <input class="form-control" type="text" id="set-birthday" name="birthday" value="{{birthday}}" readonly>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="set-contact" class="form-label">Contact number</label>
+                            <input class="form-control" type="text" id="set-contact" name="contact" value="{{contactNumber}}" inputmode="numeric" autocomplete="tel" readonly>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="set-username" class="form-label">Username</label>
+                            <input class="form-control" type="text" id="set-username" name="username" value="{{username}}" autocomplete="username" readonly>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="set-email" class="form-label">Email</label>
+                            <input class="form-control" type="email" id="set-email" name="email" value="{{email}}" autocomplete="email" readonly>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button class="btn btn-primary px-4 d-none" type="submit" id="save-profile-button">Save Changes</button>
+                        <button class="btn btn-secondary px-4 d-none" type="button" id="cancel-profile-button">Cancel</button>
+                    </div>
+                </form>
+                <button class="btn btn-danger px-4 mt-3" type="button" id="delete-account-button">Delete Account</button>
+                <div id="logout-feedback" class="mb-3"></div>
+                <button class="btn btn-outline-secondary px-4 mt-3" type="button" id="logout-button">Logout</button>
+            </div>
+        </section>
+    </main>
+</script>
+
+<script type="text/template" id="logout">
+    {{{navigation}}}
+    <main class="container py-5">
+        <section class="card shadow-sm border-0 rounded-4">
+            <div class="card-body p-4 p-lg-5">
+                <h1 class="h2">You are logged out</h1>
+                <p class="text-secondary">{{logoutMessage}}</p>
+                <a class="btn btn-primary" href="#/login/">Log in again</a>
+            </div>
+        </section>
+    </main>
+</script>
+
+<script type="text/template" id="feedback">
+    {{#success}}<div class="alert alert-success mb-3" role="status">{{message}}</div>{{/success}}
+    {{#error}}<div class="alert alert-danger mb-3" role="alert">{{message}}</div>{{/error}}
+</script>
+
+<script type="text/template" id="data">
+    <p class="text-secondary mb-3">{{caption}}</p>
+    <div class="row g-3">
+        <section class="col-lg-6" aria-labelledby="array-heading">
+            <div class="border rounded-3 overflow-hidden h-100">
+                <h3 id="array-heading" class="h6 bg-body-tertiary border-bottom p-3 mb-0">Array</h3>
+                <pre class="p-3 mb-0 text-secondary overflow-auto">{{arrayJson}}</pre>
+            </div>
+        </section>
+        <section class="col-lg-6" aria-labelledby="object-heading">
+            <div class="border rounded-3 overflow-hidden h-100">
+                <h3 id="object-heading" class="h6 bg-body-tertiary border-bottom p-3 mb-0">Object</h3>
+                <pre class="p-3 mb-0 text-secondary overflow-auto">{{objectJson}}</pre>
+            </div>
+        </section>
+    </div>
+</script>
+
+<script type="text/template" id="404">
+    <main class="container py-5">
+        <div class="alert alert-warning" role="alert">
+            <h1 class="h3">Page not found</h1>
+            <a href="#/login/">Return to login</a>
+        </div>
+    </main>
+</script>
