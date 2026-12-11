@@ -23,11 +23,11 @@
                 <form id="login-form" novalidate>
                     <div class="mb-3">
                         <label for="login-identifier" class="form-label">Username or email</label>
-                        <input class="form-control" type="text" id="login-identifier" name="login" autocomplete="username">
+                        <input class="form-control" type="text" id="login-identifier" name="login" placeholder="Username or Email">
                     </div>
                     <div class="mb-4">
                         <label for="login-password" class="form-label">Password</label>
-                        <input class="form-control" type="text" id="login-password" autocomplete="current-password">
+                        <input class="form-control" type="text" id="login-password" placeholder="Password">
                     </div>
                     <button type="submit" class="btn btn-primary px-4">Login</button>
                 </form>
@@ -120,42 +120,11 @@
                         <button class="btn btn-secondary px-4 d-none" type="button" id="cancel-profile-button">Cancel</button>
                     </div>
                 </form>
-                <button class="btn btn-danger px-4 mt-3" type="button" id="delete-account-button">Delete Account</button>
+                <button class="btn btn-danger px-4 mt-3" type="button" id="delete-account-button">Deactivate Account</button>
                 <button class="btn btn-outline-secondary px-4 mt-3" type="button" id="logout-button">Logout</button>
             </div>
         </section>
     </main>
-</script>
-
-<script type="text/template" id="logout">
-    {{{navigation}}}
-    <main class="container py-5">
-        <section class="card shadow-sm border-0 rounded-4">
-            <div class="card-body p-4 p-lg-5">
-                <h1 class="h2">You are logged out</h1>
-                <p class="text-secondary">{{logoutMessage}}</p>
-                <a class="btn btn-primary" href="#/login/">Log in again</a>
-            </div>
-        </section>
-    </main>
-</script>
-
-<script type="text/template" id="data">
-    <p class="text-secondary mb-3">{{caption}}</p>
-    <div class="row g-3">
-        <section class="col-lg-6" aria-labelledby="array-heading">
-            <div class="border rounded-3 overflow-hidden h-100">
-                <h3 id="array-heading" class="h6 bg-body-tertiary border-bottom p-3 mb-0">Array</h3>
-                <pre class="p-3 mb-0 text-secondary overflow-auto">{{arrayJson}}</pre>
-            </div>
-        </section>
-        <section class="col-lg-6" aria-labelledby="object-heading">
-            <div class="border rounded-3 overflow-hidden h-100">
-                <h3 id="object-heading" class="h6 bg-body-tertiary border-bottom p-3 mb-0">Object</h3>
-                <pre class="p-3 mb-0 text-secondary overflow-auto">{{objectJson}}</pre>
-            </div>
-        </section>
-    </div>
 </script>
 
 <script type="text/template" id="404">

@@ -1,26 +1,20 @@
 $(document).ready(function () {
     var canvas = $("#canvas");
     var currentUser = null;
+    var csrfToken = null;
 
-    $.Mustache.load("template/auth.html").done(function () {
-        showPage();
-    });
-
-    function showPage() {
-        var page = "login";
-        if (window.location.hash == "#/signup/") {
-            page = "signup";
-        }
-
-        var data = {
-            navigation: $.Mustache.render("navigation")
-        };
-
-        canvas.html($.Mustache.render(page, data));
+    function renderLogin() {
+        var data = { navigation: $.Mustache.render("navigation") };
+        canvas.html($.Mustache.render("login", data));
     }
 
-    function showHome(user) {
-        currentUser = user;
+    function renderSignup() {
+        var data = { navigation: $.Mustache.render("navigation") };
+        canvas.html($.Mustache.render("signup", data));
+    }
+
+    function renderHome() {
+        var user = currentUser;
 
         var data = {
             user: {
@@ -39,8 +33,31 @@ $(document).ready(function () {
         canvas.html($.Mustache.render("home", data));
     }
 
-    $(window).on("hashchange", function () {
-        showPage();
+    function goTo(hash) {
+        window.location.hash = hash;
+    }
+
+    Path.map("#/login/").to(renderLogin);
+
+    Path.map("#/signup/").to(renderSignup);
+
+    Path.map("#/home/")
+        .enter(function () {
+            if (currentUser === null) {
+                goTo("#/login/");
+                return false;
+            }
+        })
+        .to(renderHome);
+
+    Path.rescue(function () {
+        goTo("#/login/");
+    });
+
+    Path.root("#/login/");
+
+    $.Mustache.load("template/auth.html").done(function () {
+        Path.listen();
     });
 
     canvas.on("submit", "#signup-form", function (event) {
@@ -72,6 +89,7 @@ $(document).ready(function () {
             success: function () {
                 alert("Account created. You can log in now.");
                 $("#signup-form")[0].reset();
+                goTo("#/login/");
             },
             error: function (xhr) {
                 var message = "Could not create the account.";
@@ -100,7 +118,9 @@ $(document).ready(function () {
             data: { login: login, password: password },
             dataType: "json",
             success: function (response) {
-                showHome(response.user);
+                currentUser = response.user;
+                csrfToken = response.csrfToken;
+                goTo("#/home/");
             },
             error: function (xhr) {
                 var message = "Could not log in.";
@@ -120,7 +140,7 @@ $(document).ready(function () {
     });
 
     canvas.on("click", "#cancel-profile-button", function () {
-        showHome(currentUser);
+        renderHome();
     });
 
     canvas.on("submit", "#profile-form", function (event) {
@@ -141,9 +161,11 @@ $(document).ready(function () {
             type: "POST",
             data: profile,
             dataType: "json",
+            headers: { "X-CSRF-Token": csrfToken },
             success: function (updatedUser) {
                 alert("Profile updated successfully.");
-                showHome(updatedUser);
+                currentUser = updatedUser;
+                renderHome();
             },
             error: function (xhr) {
                 var message = "Could not update your profile.";
@@ -161,8 +183,9 @@ $(document).ready(function () {
             type: "POST",
             dataType: "json",
             success: function () {
-                window.location.hash = "#/login/";
-                showPage();
+                currentUser = null;
+                csrfToken = null;
+                goTo("#/login/");
             },
             error: function () {
                 alert("Could not log out. Please try again.");
@@ -171,22 +194,24 @@ $(document).ready(function () {
     });
 
     canvas.on("click", "#delete-account-button", function () {
-        var sure = confirm("Are you sure you want to permanently delete your account?");
+        var sure = confirm("Are you sure you want to deactivate your account?");
         if (sure == false) {
             return;
         }
 
         $.ajax({
             url: "../api/apps/delete_user",
-            type: "DELETE",
+            type: "POST",
             dataType: "json",
+            headers: { "X-CSRF-Token": csrfToken },
             success: function () {
                 currentUser = null;
-                alert("Your account has been deleted.");
-                window.location.hash = "#/login/";
+                csrfToken = null;
+                alert("Your account has been deactivated.");
+                goTo("#/login/");
             },
             error: function (xhr) {
-                var message = "Could not delete your account.";
+                var message = "Could not deactivate your account.";
                 if (xhr.responseJSON && xhr.responseJSON.error) {
                     message = xhr.responseJSON.error;
                 }

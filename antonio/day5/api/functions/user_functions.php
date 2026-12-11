@@ -37,6 +37,7 @@ function create_user(array $data)
     $user->contact_no = $data['contact_no'] ?? '';
     $user->email = $data['email'] ?? '';
     $user->password = password_hash($password, PASSWORD_DEFAULT);
+    $user->status = 1;
     $user->save();
 
     $userData = $user->as_array();
@@ -107,14 +108,22 @@ function login_user($login, $password)
             ->find_one();
     }
 
-    if (!$user || !password_verify($password, $user->password)) {
-        return null;
+    if (!$user) {
+        return ['ok' => false, 'reason' => 'not_found'];
+    }
+
+    if ((int) $user->status !== 1) {
+        return ['ok' => false, 'reason' => 'deactivated'];
+    }
+
+    if (!password_verify($password, $user->password)) {
+        return ['ok' => false, 'reason' => 'wrong_password'];
     }
 
     $userData = $user->as_array();
     unset($userData['password']);
 
-    return $userData;
+    return ['ok' => true, 'user' => $userData];
 }
 ;
 
@@ -125,7 +134,7 @@ function logout_user()
 }
 ;
 
-function delete_user_by_id($id)
+function deactivate_user_by_id($id)
 {
     $user = ORM::for_table('users')
         ->where('id', $id)
@@ -135,9 +144,11 @@ function delete_user_by_id($id)
         return false;
     }
 
-    $user->delete();
+    $user->status = 0;
+    $user->save();
     return true;
 }
 ;
+
 
 ?>
