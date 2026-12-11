@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="training week module">
+    <meta name="author" content="chuckie">
+
+    <title>Avasia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fascinate&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+    <style>
+        :root {
+            --bs-body-font-family: 'Inter', sans-serif;
+            --bs-primary: #0d6efd;
+        }
+
+        body {
+            background-color: #f9f8f4;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: "Manrope", sans-serif !important;
+            font-weight: 800 !important;
+        }
+
+        .form-label {
+            font-size: 0.875rem !important;
+        }
+
+        .form-control,
+        .form-control:focus {
+            background: transparent !important;
+
+            padding-block: 0.5rem !important;
+            box-shadow: none !important;
+        }
+
+        .btn {
+            padding-block: 0.5rem !important;
+        }
+
+        .navbar {
+            padding: 1rem 1.5rem !important;
+
+            @media (min-width: 992px) {
+                padding-inline: 3rem !important;
+            }
+        }
+
+        .ff-brand {
+            font-family: 'Fascinate', system-ui !important;
+        }
+
+        .banner {
+            background-color: #dce9ff !important;
+            color: #172d4d !important;
+
+            padding: 1.5rem !important;
+
+            @media (min-width: 992px) {
+                background-color: #0d6efd !important;
+                color: white !important;
+
+                padding-block: 6rem !important;
+                padding-inline: 3rem !important;
+
+                & small,
+                & p {
+                    color: white !important;
+                }
+            }
+        }
+
+        .banner-home {
+            background-color: #dce9ff !important;
+            color: #172d4d !important;
+
+            padding: 1.5rem !important;
+            border-radius: var(--bs-border-radius) !important;
+
+            & small {
+                color: var(--bs-primary) !important;
+            }
+
+            & h1 {
+                color: #172d4d !important;
+            }
+
+            & p {
+                color: var(--bs-secondary-color) !important;
+            }
+        }
+
+        .home {
+            @media (min-width: 992px) {
+                padding-block: 2rem !important;
+                padding-inline: 5rem !important;
+            }
+        }
+
+        .home-card {
+            @media (min-width: 992px) {
+                display: flex !important;
+                flex-direction: column !important;
+
+                background-clip: border-box !important;
+
+                background-color: var(--bs-body-bg) !important;
+                color: var(--bs-body-color) !important;
+
+                min-width: 0 !important;
+
+                border: var(--bs-border-width) solid var(--bs-border-color-translucent) !important;
+                border-radius: var(--bs-border-radius) !important;
+            }
+        }
+
+        .form {
+            width: 100% !important;
+            padding: 1.5rem !important;
+
+            @media (min-width: 992px) {
+                padding: 3rem !important;
+            }
+        }
+
+        .form-login,
+        .form-reset {
+            @media (min-width: 992px) {
+                width: 60% !important;
+            }
+        }
+
+        .form-signup {
+            @media (min-width: 992px) {
+                width: 80% !important;
+            }
+        }
+
+        .footer {
+            padding: 1rem 1.5rem !important;
+
+            @media (min-width: 992px) {
+                padding-inline: 3rem !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <div id="canvas"></div>
+    </div>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+
+    <script type="text/javascript" src="../extra/js/jquery.js"></script>
+    <script type="text/javascript" src="../extra/js/mustache-0.7.2.js"></script>
+    <script type="text/javascript" src="../extra/js/jquery.mustache.js"></script>
+    <script type="text/javascript" src="../extra/js/path.min.js"></script>
+
+    <script type="text/javascript" src="./js/page.js"></script>
+    <script type="text/javascript" src="./js/validation.js"></script>
+    <script type="text/javascript" src="./js/utility.js"></script>
+    <script type="text/javascript" src="./js/auth.js"></script>
+</body>
+
+</html>
