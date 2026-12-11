@@ -25,7 +25,8 @@ $(document).ready(function () {
                     { id: "set-birthday", label: "Birthday", name: "birthday", value: user.birthday, type: "text", column: "col-md-6" },
                     { id: "set-contact", label: "Contact number", name: "contact", value: user.contact_no, type: "text", column: "col-md-6" },
                     { id: "set-username", label: "Username", name: "username", value: user.username, type: "text", column: "col-md-6" },
-                    { id: "set-email", label: "Email", name: "email", value: user.email, type: "email", column: "col-md-6" }
+                    { id: "set-email", label: "Email", name: "email", value: user.email, type: "text", column: "col-md-6" },
+                    { id: "set-new-password", label: "Password", name: "new_password", value: "", type: "text", column: "col-md-6" }
                 ]
             }
         };
@@ -134,6 +135,9 @@ $(document).ready(function () {
 
     canvas.on("click", "#edit-profile-button", function () {
         $("#profile-form input").prop("readonly", false);
+        $("#set-new-password")
+            .attr("placeholder", "Leave blank to keep your current password")
+            .attr("autocomplete", "new-password");
         $("#edit-profile-button").addClass("d-none");
         $("#save-profile-button").removeClass("d-none");
         $("#cancel-profile-button").removeClass("d-none");
@@ -155,6 +159,11 @@ $(document).ready(function () {
             username: $.trim($("input[name='username']").val()),
             email: $.trim($("input[name='email']").val())
         };
+
+        var newPassword = $("input[name='new_password']").val();
+        if (newPassword !== "") {
+            profile.password = newPassword;
+        }
 
         $.ajax({
             url: "../api/apps/update_user/" + currentUser.id,
