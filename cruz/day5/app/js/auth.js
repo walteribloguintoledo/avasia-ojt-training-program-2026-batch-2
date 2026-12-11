@@ -326,6 +326,10 @@ $(document).on("submit", "#settingsForm", function(event) {
         username: $("#settings-username").val().trim(),
         email: $("#settings-email").val().trim()
     };
+    const newPassword = $("#settings-password").val();
+    if (newPassword !== "") {
+        user.password = newPassword;
+    }
 
     $.ajax({
         url: "/api/users/" + App.user.user_id,
@@ -336,6 +340,7 @@ $(document).on("submit", "#settingsForm", function(event) {
 
             success: function(response) {
                 if (response.success) {
+                    $("#settings-password").val("");
                     App.user.fullName = user.full_name;
                     App.user.username = user.username;
                     App.user.email = user.email;

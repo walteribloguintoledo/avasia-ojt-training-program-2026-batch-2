@@ -51,7 +51,7 @@ $app->post('/login', function ($request, $response) {
     session_start();
     session_regenerate_id(true);
     $token = bin2hex(random_bytes(32));
-    $_SESSION['auth_token'] = $token;
+    $_SESSION['auth_token'] = $token    ;
     $_SESSION['user_id'] = (int) $user->id;
     $_SESSION['full_name'] = $user->full_name;
     $_SESSION['username'] = $user->username;
@@ -113,8 +113,7 @@ $app->get('/profile', function ($request, $response) {
 });
 
 $app->get('/users', function ($request, $response) {
-    session_start();
-    if (!isset($_SESSION['user_id'], $_SESSION['auth_token'])) {
+    if (!is_authenticated_user()) {
         return $response->withJson([
             'success' => false,
             'message' => 'Please login first.'
@@ -125,9 +124,22 @@ $app->get('/users', function ($request, $response) {
 });
 
 $app->get('/users/{id}', function ($request, $response, $args) {
+    if (!is_authenticated_user()) {
+        return $response->withJson([
+            'success' => false,
+            'message' => 'Please login first.'
+        ], 401);
+    }
+
     $id = filter_var($args['id'], FILTER_VALIDATE_INT);
     if ($id === false || $id < 1) {
         return $response->withJson(['error' => 'Invalid user id'], 400);
+    }
+    if ((int) $_SESSION['user_id'] !== $id) {
+        return $response->withJson([
+            'success' => false,
+            'message' => 'You can only access your own account.'
+        ], 403);
     }
 
     $user = get_user_by_id($id);
@@ -139,9 +151,22 @@ $app->get('/users/{id}', function ($request, $response, $args) {
 });
 
 $app->put('/users/{id}', function ($request, $response, $args) {
+    if (!is_authenticated_user()) {
+        return $response->withJson([
+            'success' => false,
+            'message' => 'Please login first.'
+        ], 401);
+    }
+
     $id = filter_var($args['id'], FILTER_VALIDATE_INT);
     if ($id === false || $id < 1) {
         return $response->withJson(['error' => 'Invalid user id'], 400);
+    }
+    if ((int) $_SESSION['user_id'] !== $id) {
+        return $response->withJson([
+            'success' => false,
+            'message' => 'You can only update your own account.'
+        ], 403);
     }
 
     $data = $request->getParsedBody();
@@ -161,7 +186,8 @@ $app->put('/users/{id}', function ($request, $response, $args) {
         'username',
         'email'
     ];
-    $unknownFields = array_diff(array_keys($data), $editableFields);
+    $allowedFields = array_merge($editableFields, ['password']);
+    $unknownFields = array_diff(array_keys($data), $allowedFields);
     if (count($unknownFields) > 0) {
         return $response->withJson([
             'error' => 'Unsupported field: ' . reset($unknownFields)
@@ -170,6 +196,16 @@ $app->put('/users/{id}', function ($request, $response, $args) {
 
     $updates = [];
     foreach ($data as $field => $value) {
+        if ($field === 'password') {
+            if (!is_string($value) || !preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/', $value)) {
+                return $response->withJson([
+                    'error' => 'Password must be at least 8 characters and include uppercase, lowercase, a number, and a special character.'
+                ], 400);
+            }
+            $updates[$field] = password_hash($value, PASSWORD_DEFAULT);
+            continue;
+        }
+
         if (!is_string($value) || trim($value) === '') {
             return $response->withJson(['error' => $field . ' must be a non-empty string'], 400);
         }
@@ -265,6 +301,13 @@ $app->post('/users', function ($request, $response) {
 });
 
 $app->delete('/users/{username}', function ($request, $response, $args) {
+    if (!is_authenticated_user()) {
+        return $response->withJson([
+            'success' => false,
+            'message' => 'Please login first.'
+        ], 401);
+    }
+
     $username = trim($args['username']);
     if ($username === '') {
         return $response->withJson(['error' => 'Username is required'], 400);
@@ -274,12 +317,17 @@ $app->delete('/users/{username}', function ($request, $response, $args) {
     if ($user === false) {
         return $response->withJson(['error' => 'User not found'], 404);
     }
+    if ((int) $user->id !== (int) $_SESSION['user_id']) {
+        return $response->withJson([
+            'success' => false,
+            'message' => 'You can only deactivate your own account.'
+        ], 403);
+    }
 
     if (!deactivate_user($user)) {
         return $response->withJson(['error' => 'Could not deactivate user'], 500);
     }
 
-    session_start();
     $_SESSION = [];
     session_destroy();
 

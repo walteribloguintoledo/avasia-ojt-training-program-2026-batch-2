@@ -1,5 +1,14 @@
 <?php
 require_once __DIR__ . '/common.php';
+function is_authenticated_user()
+{
+    if (session_id() === '') {
+        session_start();
+    }
+
+    return isset($_SESSION['user_id'], $_SESSION['auth_token']);
+}
+
 function get_users()
 {
     return ORM::for_table('users')
@@ -99,6 +108,7 @@ function find_user_by_username($username)
         ->where('username', $username)
         ->find_one();
 }
+
 
 function deactivate_user($user)
 {
