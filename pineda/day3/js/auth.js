@@ -80,7 +80,8 @@ $(document).ready(function() {
                 return;
             }
 
-            App.canvas.html("").append($.Mustache.render('homepage'));
+            var loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+            App.canvas.html("").append($.Mustache.render('homepage', loggedInUser));
 
         });
 

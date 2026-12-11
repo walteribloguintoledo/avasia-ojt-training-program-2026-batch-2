@@ -27,7 +27,8 @@ if (!isset($_SESSION['users_id'])) {
 }
 
 // Read DELETE request data
-parse_str(file_get_contents('php://input'), $data);
+$data = $request->getParsedBody();
+$result = updateUser(is_array($data) ? $data : []);
 
 $userId = $_SESSION['users_id'];
 

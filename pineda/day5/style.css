@@ -1,0 +1,145 @@
+body {
+    font-family: Arial, sans-serif; 
+    background-color: rgb(180, 238, 230);
+}
+
+.Login, .Register {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding: 10px;
+    margin: 10px;
+}
+form {
+    border: 1px solid black;
+    border-radius: 10px;
+    margin: 10px;
+    padding: 10px;
+    background-color: #8baf8b;
+}
+h1 {
+    text-align: center;
+}
+label {
+    font-size: 20px;
+}
+input {
+    padding: 5px;
+    margin: 10px;
+    padding-right: 250px;
+    font-size: 20px;
+    border: 1px solid black;    
+    border-radius: 5px;
+}
+div.submit-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.submit-login  {
+    padding: 10px 220px;
+    margin: 10px;
+    font-size: 20px;
+    background-color: #e6dbdb;
+    border: 1px solid black;
+    border-radius: 10px;
+    
+}
+.submit-login:hover {
+    background-color: #859762;
+}
+.submit-register  {
+    padding: 10px 210px;
+    margin: 10px;
+    font-size: 20px;
+    background-color: #e6dbdb;
+    border: 1px solid black;
+    border-radius: 10px;
+}
+.submit-register:hover {
+    background-color: #859762;
+}
+
+.container p {
+    font-size: 20px;
+    margin: 10px;
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 5px;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.homepage {
+    display: block;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: rgba(180, 238, 230, 0.557);
+}
+
+.content {
+    text-align: center;
+    margin-top: 20px;
+    border: 1px solid black;
+    height: 100vh;
+}        
+
+textarea {
+    width: 100%;
+    height: 200px;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: none; 
+}
+
+.output-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.output-section {
+    flex: 1;
+    min-width: 300px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.output-section h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.output-section pre {
+    white-space: pre-wrap; 
+    word-wrap: break-word; 
+    background-color: #eaeaea;
+    padding: 10px;
+    border-radius: 4px;
+    overflow-x: auto; 
+}
+
+.button-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.button-row button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: #4CAF50; 
+    color: white; 
+}

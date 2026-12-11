@@ -1,4 +1,3 @@
-
 <?php
 
 header('Content-Type: application/json');
@@ -27,7 +26,6 @@ if (!isset($_SESSION['users_id'])) {
 }
 
 // Read PUT request data
-parse_str(file_get_contents('php://input'), $data);
 
 $requiredFields = [
     'full_name',
