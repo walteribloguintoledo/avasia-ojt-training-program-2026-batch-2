@@ -32,7 +32,6 @@ $(document).ready(function() {
         initializeRoutes: function() {
 
             Path.map("#/login/").to(function() {
-
                 if (App.authenticate()) {
                     window.location.hash = "#/home/";
                     return;
@@ -44,7 +43,6 @@ $(document).ready(function() {
             });
    
             Path.map("#/signup/").to(function() {
-
                 if (App.authenticate()) {
                     window.location.hash = "#/home/";
                     return;
@@ -55,7 +53,6 @@ $(document).ready(function() {
             });
 
             Path.map("#/home/").to(function() {
-
                 if (!App.authenticate()) {
                     window.location.hash = "#/login/";
                     return;
@@ -67,7 +64,6 @@ $(document).ready(function() {
             });
 
             Path.map("#/logout/").to(function() {
-
                 localStorage.removeItem("loggedInUser");
                 App.user = null;
                 App.canvas.html(
@@ -86,7 +82,7 @@ $(document).ready(function() {
             if (!window.location.hash) {
                 if (App.authenticate()) {
                     window.location.hash = "#/home/";
-                } else {q
+                } else {
                     window.location.hash = "#/login/";
                 }
             }

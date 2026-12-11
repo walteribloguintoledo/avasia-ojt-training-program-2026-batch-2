@@ -1,0 +1,21 @@
+# Node dependencies
+node_modules/
+
+# Android generated files
+.gradle/
+build/
+
+# Environment files
+.env
+.env.*
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Composer dependencies
+vendor/

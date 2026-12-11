@@ -1,0 +1,256 @@
+<script type="text/template" id="login">
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-5">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="text-center mb-3">Login</h2>
+                    <p class="text-center text-muted">
+                        Welcome back! Please login.
+                    </p>
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Username or Email
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="login-username"
+                                placeholder="Username or Email"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="login-password"
+                                placeholder="Password"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-success w-100">
+                            Login
+                        </button>
+
+                    </form>
+
+                    <div class="text-center mt-3">
+
+                        <p class="mt-2">
+                            Don't have an account?
+                            <a href="#/signup/">Sign Up</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>
+
+<script type="text/template" id="signup">
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-7">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="text-center mb-3">Sign Up</h2>
+                    <p class="text-center text-muted">
+                        Create your account.
+                    </p>
+                    <form id="signupForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name</label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       id="signup-fullname"
+                                       required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Nickname</label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="signup-nickname"
+                                       required>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Address</label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="signup-address"
+                                       required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Birthday</label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="signup-birthday"
+                                       required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Contact No.</label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="signup-contactNo"
+                                       required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Username</label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="signup-username"
+                                       required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Email</label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="signup-email"
+                                       required>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Password</label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="signup-password"
+                                       minlength="8"
+                                       required>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit"
+                                        class="btn btn-success w-100">
+                                    Create Account
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    <p class="text-center mt-3">
+                        Already have an account?
+                        <a href="#/login/">Login</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- <div class="mt-4 border-top pt-4">
+
+    <h4 class="text-center">Find Existing Account</h4>
+
+    <form id="findUserForm">
+
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+
+            <input
+                type="text"
+                class="form-control"
+                id="find-username"
+                placeholder="Enter username"
+                required
+            >
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+
+            <input
+                type="password"
+                class="form-control"
+                id="find-password"
+                placeholder="Enter password"
+                required
+            >
+        </div>
+
+        <button type="submit" class="btn btn-dark w-100">
+            Find Account
+        </button>
+
+    </form>
+
+    <p id="findMessage" class="mt-3"></p>
+
+    <section class="mt-3">
+        <h5>Users as Arrays</h5>
+        <div id="findArrayResults" class="results p-3"></div>
+    </section>
+    <section class="mt-3">
+        <h5>Users as Objects</h5>
+        <div id="findObjectResults" class="results p-3"></div>
+    </section>
+
+</div> -->
+
+</script>
+
+
+<script type="text/template" id="homepage">
+
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body p-5 text-center">
+                    <h1>Welcome to the Homepage!</h1>
+                    <h4 class="mt-3">
+                        Hello, {{fullName}}!
+                    </h4>
+                    <p class="text-muted">
+                        Username: {{username}}
+                    </p>
+                    <p>
+                        You have successfully logged in.
+                    </p>
+                    <a href="#/logout/"
+                       class="btn btn-danger mt-3">
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>
+
+<script type="text/template" id="logout">
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6 text-center">
+            <div class="card shadow-sm">
+                <div class="card-body p-5">
+                    <h2>You have logged out!</h2>
+                    <p class="text-muted">
+                        Thank you.
+                    </p>
+                    <a href="#/login/" class="btn btn-success">
+                        Back to Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>
+
+<script type="text/template" id="404">
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6 text-center">
+            <h1>404</h1>
+            <h3>Page Not Found!</h3>
+            <a href="#/login/" class="btn btn-success mt-3">
+                Go Back
+            </a>
+        </div>
+    </div>
+</script>
