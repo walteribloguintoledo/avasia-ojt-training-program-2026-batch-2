@@ -80,6 +80,21 @@ $app->post('/apps/logout', function ($req, $res) {
     return $res->withJson(['message' => 'Logged out']);
 });
 
+$app->delete('/apps/delete_user', function ($req, $res) {
+    if (empty($_SESSION['user_id'])) {
+        return $res->withJson(['error' => 'You must be logged in to delete your account'], 401);
+    }
+
+    if (!delete_user_by_id($_SESSION['user_id'])) {
+        logout_user();
+        return $res->withJson(['error' => 'User not found'], 404);
+    }
+
+    logout_user();
+    return $res->withJson(['message' => 'Account deleted']);
+});
+
+
 $app->run();
 
 ?>

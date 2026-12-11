@@ -20,7 +20,6 @@
         <section class="card shadow-sm border-0 rounded-4" aria-labelledby="login-heading">
             <div class="card-body p-4 p-lg-5">
                 <h2 id="login-heading" class="h3 mb-4">Welcome back</h2>
-                <div id="login-feedback"></div>
                 <form id="login-form" novalidate>
                     <div class="mb-3">
                         <label for="login-identifier" class="form-label">Username or email</label>
@@ -49,8 +48,6 @@
         <section class="card shadow-sm border-0 rounded-4 mb-4" aria-labelledby="signup-heading">
             <div class="card-body p-4 p-lg-5">
                 <h2 id="signup-heading" class="h3 mb-4">Create an account</h2>
-                {{{signupFeedback}}}
-                <div id="signup-feedback"></div>
                 <form id="signup-form" novalidate>
                     <div class="row g-3">
                         <div class="col-md-6">
@@ -106,46 +103,24 @@
                 <p class="text-primary fw-bold text-uppercase small mb-2">Account portal</p>
                 <h1 id="welcome-heading" class="display-5 fw-bold">Welcome to the Home Page</h1>
                 <p class="text-secondary">You are signed in to your account.</p>
-                <div id="profile-feedback">{{{profileFeedback}}}</div>
                 <button class="btn btn-outline-primary mb-3" type="button" id="edit-profile-button">Edit Information</button>
                 <form id="profile-form" novalidate>
+                    {{#user}}
                     <div class="row g-3" aria-label="Your account information">
-                        <div class="col-md-6">
-                            <label for="set-full-name" class="form-label">Full name</label>
-                            <input class="form-control" type="text" id="set-full-name" name="fullname" value="{{fullName}}" autocomplete="name" readonly >
+                        {{#fields}}
+                        <div class="{{column}}">
+                            <label for="{{id}}" class="form-label">{{label}}</label>
+                            <input class="form-control" type="{{type}}" id="{{id}}" name="{{name}}" value="{{value}}" autocomplete="{{autocomplete}}" inputmode="{{inputmode}}" readonly>
                         </div>
-                        <div class="col-md-6">
-                            <label for="set-nickname" class="form-label">Nickname</label>
-                            <input class="form-control" type="text" id="set-nickname" name="nickname" value="{{nickname}}" readonly>
-                        </div>
-                        <div class="col-12">
-                            <label for="set-address" class="form-label">Address</label>
-                            <input class="form-control" type="text" id="set-address" name="address" value="{{address}}" autocomplete="street-address" readonly >
-                        </div>
-                        <div class="col-md-6">
-                            <label for="set-birthday" class="form-label">Birthday</label>
-                            <input class="form-control" type="text" id="set-birthday" name="birthday" value="{{birthday}}" readonly>
-                        </div>
-                        <div class="col-md-6">
-                            <label for="set-contact" class="form-label">Contact number</label>
-                            <input class="form-control" type="text" id="set-contact" name="contact" value="{{contactNumber}}" inputmode="numeric" autocomplete="tel" readonly>
-                        </div>
-                        <div class="col-md-6">
-                            <label for="set-username" class="form-label">Username</label>
-                            <input class="form-control" type="text" id="set-username" name="username" value="{{username}}" autocomplete="username" readonly>
-                        </div>
-                        <div class="col-md-6">
-                            <label for="set-email" class="form-label">Email</label>
-                            <input class="form-control" type="email" id="set-email" name="email" value="{{email}}" autocomplete="email" readonly>
-                        </div>
+                        {{/fields}}
                     </div>
+                    {{/user}}
                     <div class="mt-4">
                         <button class="btn btn-primary px-4 d-none" type="submit" id="save-profile-button">Save Changes</button>
                         <button class="btn btn-secondary px-4 d-none" type="button" id="cancel-profile-button">Cancel</button>
                     </div>
                 </form>
                 <button class="btn btn-danger px-4 mt-3" type="button" id="delete-account-button">Delete Account</button>
-                <div id="logout-feedback" class="mb-3"></div>
                 <button class="btn btn-outline-secondary px-4 mt-3" type="button" id="logout-button">Logout</button>
             </div>
         </section>
@@ -163,11 +138,6 @@
             </div>
         </section>
     </main>
-</script>
-
-<script type="text/template" id="feedback">
-    {{#success}}<div class="alert alert-success mb-3" role="status">{{message}}</div>{{/success}}
-    {{#error}}<div class="alert alert-danger mb-3" role="alert">{{message}}</div>{{/error}}
 </script>
 
 <script type="text/template" id="data">

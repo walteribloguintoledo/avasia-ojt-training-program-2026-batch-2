@@ -116,11 +116,28 @@ function login_user($login, $password)
 
     return $userData;
 }
+;
 
 function logout_user()
 {
     $_SESSION = [];
     session_destroy();
 }
+;
+
+function delete_user_by_id($id)
+{
+    $user = ORM::for_table('users')
+        ->where('id', $id)
+        ->find_one();
+
+    if (!$user) {
+        return false;
+    }
+
+    $user->delete();
+    return true;
+}
+;
 
 ?>

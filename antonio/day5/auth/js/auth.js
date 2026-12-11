@@ -1,176 +1,197 @@
 $(document).ready(function () {
-    var $canvas = $("#canvas");
+    var canvas = $("#canvas");
     var currentUser = null;
-
-    $.ajaxSetup({ cache: false });
 
     $.Mustache.load("template/auth.html").done(function () {
         showPage();
     });
 
     function showPage() {
-        var page = window.location.hash === "#/signup/" ? "signup" : "login";
+        var page = "login";
+        if (window.location.hash == "#/signup/") {
+            page = "signup";
+        }
+
         var data = {
             navigation: $.Mustache.render("navigation")
         };
 
-        $canvas.html($.Mustache.render(page, data));
+        canvas.html($.Mustache.render(page, data));
     }
 
-    function showMessage(element, message, success) {
-        $(element).html($.Mustache.render("feedback", {
-            message: message,
-            success: success,
-            error: !success
-        }));
-    }
-
-    function showHome(user, feedback) {
+    function showHome(user) {
         currentUser = user;
 
-        $canvas.html($.Mustache.render("home", {
-            profileFeedback: feedback || "",
-            fullName: user.full_name || "",
-            nickname: user.nickname || "",
-            address: user.address || "",
-            birthday: user.birthday || "",
-            contactNumber: user.contact_no || "",
-            username: user.username || "",
-            email: user.email || ""
-        }));
-    }
-
-    $(window).on("hashchange", showPage);
-
-    $canvas.on("submit", "#signup-form", function (event) {
-        event.preventDefault();
-
-        var form = {};
-        $.each($(this).serializeArray(), function (_, field) {
-            form[field.name] = field.name === "password" ? field.value : $.trim(field.value);
-        });
-
-        var user = {
-            username: form.username,
-            full_name: form.fullname,
-            nickname: form.nickname,
-            address: form.address,
-            birthday: form.birthday,
-            contact_no: form.contact,
-            email: form.email,
-            password: form.password
+        var data = {
+            user: {
+                fields: [
+                    { id: "set-full-name", label: "Full name", name: "fullname", value: user.full_name, type: "text", column: "col-md-6" },
+                    { id: "set-nickname", label: "Nickname", name: "nickname", value: user.nickname, type: "text", column: "col-md-6" },
+                    { id: "set-address", label: "Address", name: "address", value: user.address, type: "text", column: "col-12" },
+                    { id: "set-birthday", label: "Birthday", name: "birthday", value: user.birthday, type: "text", column: "col-md-6" },
+                    { id: "set-contact", label: "Contact number", name: "contact", value: user.contact_no, type: "text", column: "col-md-6" },
+                    { id: "set-username", label: "Username", name: "username", value: user.username, type: "text", column: "col-md-6" },
+                    { id: "set-email", label: "Email", name: "email", value: user.email, type: "email", column: "col-md-6" }
+                ]
+            }
         };
 
-        for (var field in user) {
-            if (!user[field]) {
-                showMessage("#signup-feedback", "Please fill out all fields.", false);
-                return;
-            }
+        canvas.html($.Mustache.render("home", data));
+    }
+
+    $(window).on("hashchange", function () {
+        showPage();
+    });
+
+    canvas.on("submit", "#signup-form", function (event) {
+        event.preventDefault();
+
+        var user = {
+            username: $.trim($("input[name='username']").val()),
+            full_name: $.trim($("input[name='fullname']").val()),
+            nickname: $.trim($("input[name='nickname']").val()),
+            address: $.trim($("input[name='address']").val()),
+            birthday: $.trim($("input[name='birthday']").val()),
+            contact_no: $.trim($("input[name='contact']").val()),
+            email: $.trim($("input[name='email']").val()),
+            password: $("input[name='password']").val()
+        };
+
+        if (user.username == "" || user.full_name == "" || user.nickname == "" ||
+            user.address == "" || user.birthday == "" || user.contact_no == "" ||
+            user.email == "" || user.password == "") {
+            alert("Please fill out all fields.");
+            return;
         }
 
         $.ajax({
             url: "../api/apps/create_user",
             type: "POST",
             data: user,
-            dataType: "json"
-        }).done(function () {
-            showMessage("#signup-feedback", "Account created. You can log in now.", true);
-            $("#signup-form")[0].reset();
-        }).fail(function (xhr) {
-            var message = xhr.responseJSON && xhr.responseJSON.error
-                ? xhr.responseJSON.error
-                : "Could not create the account.";
-            showMessage("#signup-feedback", message, false);
+            dataType: "json",
+            success: function () {
+                alert("Account created. You can log in now.");
+                $("#signup-form")[0].reset();
+            },
+            error: function (xhr) {
+                var message = "Could not create the account.";
+                if (xhr.responseJSON && xhr.responseJSON.error) {
+                    message = xhr.responseJSON.error;
+                }
+                alert(message);
+            }
         });
     });
 
-    $canvas.on("submit", "#login-form", function (event) {
+    canvas.on("submit", "#login-form", function (event) {
         event.preventDefault();
 
         var login = $.trim($("#login-identifier").val());
         var password = $("#login-password").val();
 
-        if (!login || !password) {
-            showMessage("#login-feedback", "Please fill out all fields.", false);
+        if (login == "" || password == "") {
+            alert("Please fill out all fields.");
             return;
         }
 
         $.ajax({
             url: "../api/apps/login",
             type: "POST",
-            data: {
-                login: login,
-                password: password
+            data: { login: login, password: password },
+            dataType: "json",
+            success: function (response) {
+                showHome(response.user);
             },
-            dataType: "json"
-        }).done(function (response) {
-            showHome(response.user);
-        }).fail(function (xhr) {
-            var message = xhr.responseJSON && xhr.responseJSON.error
-                ? xhr.responseJSON.error
-                : "Could not log in.";
-            showMessage("#login-feedback", message, false);
+            error: function (xhr) {
+                var message = "Could not log in.";
+                if (xhr.responseJSON && xhr.responseJSON.error) {
+                    message = xhr.responseJSON.error;
+                }
+                alert(message);
+            }
         });
     });
 
-    $canvas.on("click", "#edit-profile-button", function () {
+    canvas.on("click", "#edit-profile-button", function () {
         $("#profile-form input").prop("readonly", false);
-        $(this).addClass("d-none");
-        $("#save-profile-button, #cancel-profile-button").removeClass("d-none");
+        $("#edit-profile-button").addClass("d-none");
+        $("#save-profile-button").removeClass("d-none");
+        $("#cancel-profile-button").removeClass("d-none");
     });
 
-    $canvas.on("click", "#cancel-profile-button", function () {
+    canvas.on("click", "#cancel-profile-button", function () {
         showHome(currentUser);
     });
 
-    $canvas.on("submit", "#profile-form", function (event) {
+    canvas.on("submit", "#profile-form", function (event) {
         event.preventDefault();
 
-        var form = {};
-        $.each($(this).serializeArray(), function (_, field) {
-            form[field.name] = $.trim(field.value);
-        });
-
         var profile = {
-            full_name: form.fullname,
-            nickname: form.nickname,
-            address: form.address,
-            birthday: form.birthday,
-            contact_no: form.contact,
-            username: form.username,
-            email: form.email
+            full_name: $.trim($("input[name='fullname']").val()),
+            nickname: $.trim($("input[name='nickname']").val()),
+            address: $.trim($("input[name='address']").val()),
+            birthday: $.trim($("input[name='birthday']").val()),
+            contact_no: $.trim($("input[name='contact']").val()),
+            username: $.trim($("input[name='username']").val()),
+            email: $.trim($("input[name='email']").val())
         };
 
         $.ajax({
             url: "../api/apps/update_user/" + currentUser.id,
             type: "POST",
             data: profile,
-            dataType: "json"
-        }).done(function (updatedUser) {
-            var message = $.Mustache.render("feedback", {
-                message: "Profile updated successfully.",
-                success: true,
-                error: false
-            });
-            showHome(updatedUser, message);
-        }).fail(function (xhr) {
-            var message = xhr.responseJSON && xhr.responseJSON.error
-                ? xhr.responseJSON.error
-                : "Could not update your profile.";
-            showMessage("#profile-feedback", message, false);
+            dataType: "json",
+            success: function (updatedUser) {
+                alert("Profile updated successfully.");
+                showHome(updatedUser);
+            },
+            error: function (xhr) {
+                var message = "Could not update your profile.";
+                if (xhr.responseJSON && xhr.responseJSON.error) {
+                    message = xhr.responseJSON.error;
+                }
+                alert(message);
+            }
         });
     });
 
-    $canvas.on("click", "#logout-button", function () {
+    canvas.on("click", "#logout-button", function () {
         $.ajax({
             url: "../api/apps/logout",
             type: "POST",
-            dataType: "json"
-        }).done(function () {
-            window.location.hash = "#/login/";
-            showPage();
-        }).fail(function () {
-            showMessage("#logout-feedback", "Could not log out. Please try again.", false);
+            dataType: "json",
+            success: function () {
+                window.location.hash = "#/login/";
+                showPage();
+            },
+            error: function () {
+                alert("Could not log out. Please try again.");
+            }
+        });
+    });
+
+    canvas.on("click", "#delete-account-button", function () {
+        var sure = confirm("Are you sure you want to permanently delete your account?");
+        if (sure == false) {
+            return;
+        }
+
+        $.ajax({
+            url: "../api/apps/delete_user",
+            type: "DELETE",
+            dataType: "json",
+            success: function () {
+                currentUser = null;
+                alert("Your account has been deleted.");
+                window.location.hash = "#/login/";
+            },
+            error: function (xhr) {
+                var message = "Could not delete your account.";
+                if (xhr.responseJSON && xhr.responseJSON.error) {
+                    message = xhr.responseJSON.error;
+                }
+                alert(message);
+            }
         });
     });
 });
